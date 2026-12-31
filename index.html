@@ -1,0 +1,203 @@
+<!doctype html><meta charset="utf-8"><title>My Insider</title>
+<style>
+body{margin:0 auto;background:#000;color:#e8f2ee;font:14px system-ui,sans-serif;padding:20px;max-width:1100px}
+button,input,select,textarea{background:#0b1d17;color:inherit;border:1px solid #27443a;border-radius:8px;padding:9px 13px;font:inherit}
+button{cursor:pointer}.go{background:#12865a}.row{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0;align-items:center}
+#cards{display:grid;grid-template-columns:repeat(4,1fr)}#cards b{display:block;font-size:22px}#cards .on{border-color:#3ddc97}
+.wrap{overflow-x:auto}table{width:100%;border-collapse:collapse}td,th{padding:9px;border-bottom:1px solid #1c302a;text-align:left}a{color:#3ddc97}
+textarea{width:100%;box-sizing:border-box;height:80px}
+button:hover,select:hover{background:#f5a623;color:#000}
+tbody tr:hover{background:#1d3f8f}
+</style>
+<div id="gate" style="position:fixed;inset:0;z-index:99;background:#000;overflow:auto;padding:40px 20px">
+<div style="max-width:340px;margin:auto"><h2>My Insider</h2>
+<div id="form"><p><input id="em" type="email" placeholder="Email" style="width:100%;box-sizing:border-box"></p><p><input id="pw" type="password" placeholder="Password (6+ characters)" style="width:100%;box-sizing:border-box"></p>
+<div class="row"><button class="go" id="login">Log in</button><button id="signup">Sign up</button><button id="forgot">Forgot password</button></div></div>
+<p id="info">Loading...</p><button id="out" hidden>Log out</button></div></div>
+<div id="bar" class="row" hidden><span id="who"></span><button id="logout">Log out</button></div>
+<div id="admin" hidden><h3>Users</h3><div id="users"></div></div>
+<h2>My ticket leaderboard</h2><div id="msg">Press Monitor to update</div>
+<div class="row"><button id="alerts"></button><select id="auto"><option value="0">Auto: Off</option><option value="5">Every 5 minutes</option><option value="10">Every 10 minutes</option><option value="15">Every 15 minutes</option><option value="30">Every 30 minutes</option></select><button class="go" id="mon">Monitor</button><button id="stop">Stop</button><button id="full">Full window</button></div>
+<div class="row" id="today" style="font-size:16px;border:1px solid #3ddc97;border-radius:8px;padding:12px;gap:28px"></div>
+<div class="row" id="cards"></div>
+<div class="row"><input id="q" placeholder="Search ticket ID or subject"><label>Assigned on <input type="date" id="asg"></label><select id="topic"></select><label>Last reply <input type="date" id="last"></label></div>
+<div class="row"><button class="go" id="openp"></button><button class="go" id="open"></button><button id="openr"></button><button id="ostop">Stop opening</button><button id="copy">Copy IDs</button><button id="text">Text</button><button id="csv">Excel</button></div>
+<div class="row"><span id="range"></span><button id="prev">‹ Prev</button><button id="next">Next ›</button></div>
+<div class="wrap"><table><thead><tr><th>Ticket</th><th>Subject</th><th>Created</th><th>Merchant's last reply</th><th>Open for</th><th>Action</th></tr></thead><tbody id="list"></tbody></table></div>
+<h3>Bulk Tab Open</h3><textarea id="bulk" placeholder="Paste IDs"></textarea>
+<div class="row"><button id="bt">Open tickets</button><button id="bc">Open consignments</button></div>
+<h3>To-Do List</h3><textarea id="todo" placeholder="Your notes (saved automatically)"></textarea>
+<script>
+/* website version: talk to the extension through its bridge.js instead of the chrome.* APIs */
+window.chrome = {
+  runtime: {
+    sendMessage: m => { window.postMessage(m, location.origin); return Promise.resolve(); },
+    onMessage: { addListener: f => window.addEventListener('message', e => { if (e.source === window && e.data && e.data.source === 'insider-sup-ext') f(Object.assign({ toDash: 1 }, e.data)); }) }
+  },
+  tabs: {
+    getCurrent: cb => cb({ id: 1 }),
+    create: o => { window.postMessage({ source: 'insider-sup', type: 'myopen', url: o.url }, location.origin); return Promise.resolve(); }
+  }
+};
+</script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+function startDashboard() {
+const $ = id => document.getElementById(id);
+let rows = JSON.parse(localStorage.getItem('rows') || '[]'), fresh = null, busy = false, filter = 'Open', timer;
+const send = m => chrome.runtime.sendMessage(Object.assign({ source: 'insider-sup' }, m)).catch(() => { $('msg').textContent = 'Extension is not responding. Press Reload.'; });
+const closed = r => /closed|resolved/i.test(r.status || '');
+const F = {
+  'Open': r => !closed(r),
+  'Awaiting reply': r => !closed(r) && r.lastBy === 'merchant',
+  'No reply': r => !closed(r) && !r.aTs,
+  'Transfer': r => !closed(r) && r.xf,
+  'WhatsApp': r => !closed(r) && r.wa,
+  'SLA breached': r => !closed(r) && /breach|overdue/i.test(r.sla || ''),
+  'SLA risk': r => !closed(r) && /^due in (?!.*\d ?d)(?!.*([2-9]|\d\d) ?h)/i.test(r.sla || ''),
+  'High priority': r => !closed(r) && /high|urgent/i.test(r.priority || '')
+};
+const day = t => t ? new Date(t - new Date(t).getTimezoneOffset() * 6e4).toISOString().slice(0, 10) : '';
+const shown = () => { const q = $('q').value.toLowerCase(), t = $('topic').value, a = $('asg').value, l = $('last').value;
+  return rows.filter(r => F[filter](r) && (!t || r.category === t) && (!a || day(r.assignedAt) === a) && (!l || day(r.mTs) === l) && (r.id + ' ' + (r.subject || '')).toLowerCase().includes(q))
+    .sort((x, y) => (y.lastBy === 'merchant') - (x.lastBy === 'merchant') || (x.created || 0) - (y.created || 0)); };
+const el = (tag, text) => { const e = document.createElement(tag); e.textContent = text; return e; };
+const age = t => { if (!t) return '-'; const m = Math.max(0, Math.floor((Date.now() - t) / 6e4)); return m < 60 ? m + 'm' : m < 1440 ? Math.floor(m / 60) + 'h ' + (m % 60) + 'm' : Math.floor(m / 1440) + 'd'; };
+const link = id => 'https://dash.packzy.com/admin/support?ticket_id=' + encodeURIComponent(id);
+let page = 0, opening = 0;
+const pageRows = () => shown().slice(page * 20, page * 20 + 20);
+/* today's count, built from what each Monitor run shows: assigned today, and tickets that left the list since the run before */
+const tally = () => { let t = {}; try { t = JSON.parse(localStorage.getItem('tally')) || {}; } catch (e) {} const d = day(Date.now()); return t.d === d ? t : { d, in: [], out: [] }; };
+function count(before, complete) {
+  const t = tally(), now = new Set(rows.map(r => r.id)), add = new Set(t.in), gone = new Set(t.out);
+  rows.forEach(r => { if (day(r.assignedAt) === t.d) add.add(r.id); gone.delete(r.id); });
+  if (complete) before.forEach(id => { if (!now.has(id)) gone.add(id); });
+  localStorage.setItem('tally', JSON.stringify({ d: t.d, in: [...add], out: [...gone] }));
+}
+function draw() {
+  const tl = tally();
+  $('today').replaceChildren(...[['Assigned today', tl.in.length], ['Closed / removed today', tl.out.length], ['Pending', rows.filter(F.Open).length]].map(x => el('span', x[0] + ': ' + x[1])));
+  $('cards').replaceChildren(...Object.keys(F).map(k => { const b = el('button', k); b.prepend(el('b', rows.filter(F[k]).length)); b.className = k === filter ? 'on' : ''; b.onclick = () => { filter = k; page = 0; draw(); }; return b; }));
+  const t = $('topic').value;
+  $('topic').replaceChildren(new Option('Topic: all', ''), ...[...new Set(rows.map(r => r.category).filter(Boolean))].map(c => new Option(c, c)));
+  $('topic').value = t;
+  const all = shown(); page = Math.min(page, Math.max(0, Math.ceil(all.length / 20) - 1));
+  const list = pageRows();
+  $('openp').textContent = 'Open this page (' + list.length + ')'; $('open').textContent = 'Open all (' + all.length + ')';
+  $('openr').textContent = 'Open replied (' + all.filter(F['Awaiting reply']).length + ')';
+  $('range').textContent = all.length ? (page * 20 + 1) + '-' + (page * 20 + list.length) + ' of ' + all.length : 'No tickets';
+  $('list').replaceChildren(...list.map(r => {
+    const tr = el('tr', ''), cell = node => { const td = el('td', ''); td.append(node); return td; };
+    const a = el('a', '#' + r.id), v = el('button', 'View'); a.href = link(r.id); a.target = '_blank'; v.onclick = () => chrome.tabs.create({ url: link(r.id) });
+    const reply = F['Awaiting reply'](r) ? 'Waiting ' + age(r.mTs) : (r.mText || '-').slice(0, 80);
+    tr.append(cell(a), cell(r.subject || '-'), cell(r.created ? new Date(r.created).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }) : '-'), cell(reply), cell(age(r.created)), cell(v));
+    return tr;
+  }));
+}
+function monitor() { if (busy) return; busy = true; fresh = []; $('msg').textContent = 'Monitoring...'; send({ type: 'start', params: { queue: 'My tickets', conc: 5 } }); }
+chrome.runtime.onMessage.addListener(m => {
+  if (!m || m.source !== 'insider-sup-ext' || !m.toDash) return;
+  chrome.tabs.getCurrent(tab => {
+    if (!tab || tab.id !== m.toDash || m.list) return;
+    if (m.type === 'row' && fresh) fresh.push(m.row);
+    else if (m.type === 'progress') $('msg').textContent = 'Read ' + (m.read || 0) + ' of ' + (m.tickets || '?');
+    else if (m.type === 'error') { busy = false; $('msg').textContent = m.message; }
+    else if (m.type === 'done' && fresh) {
+      busy = false;
+      const bad = (m.failed || []).map(String), before = new Set(rows.filter(F['Awaiting reply']).map(r => r.id + ':' + r.mTs));
+      const ids = rows.map(r => r.id);
+      if (m.stopped || m.collected === false) { const got = new Set(fresh.map(r => r.id)); rows = fresh.concat(rows.filter(r => !got.has(r.id))); }
+      else rows = fresh.concat(rows.filter(r => bad.includes(r.id)));
+      count(ids, !m.stopped && m.collected !== false);
+      fresh = null; localStorage.setItem('rows', JSON.stringify(rows)); localStorage.setItem('at', Date.now());
+      const news = rows.filter(F['Awaiting reply']).filter(r => !before.has(r.id + ':' + r.mTs)).length;
+      if (news && localStorage.getItem('alerts') && Notification.permission === 'granted') new Notification('My Insider', { body: news + ' new reply waiting' });
+      $('msg').textContent = 'Checked ' + new Date().toLocaleString('en-GB') + (bad.length ? ' (' + bad.length + ' could not be read)' : ''); draw();
+    }
+  });
+});
+async function openAll(urls) {      /* one tab every 700 ms */
+  const me = ++opening;
+  for (let i = 0; i < urls.length && me === opening; i++) {
+    await chrome.tabs.create({ url: urls[i], active: false });
+    $('msg').textContent = 'Opening ' + (i + 1) + ' of ' + urls.length;
+    await new Promise(r => setTimeout(r, 700));
+  }
+}
+const ids = () => [...new Set($('bulk').value.match(/\d{5,}/g) || [])];
+const save = (name, content) => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\ufeff' + content])); a.download = name; a.click(); };
+const table = () => [['Ticket', 'Subject', 'Merchant', 'Created', 'Status', 'Priority', 'Consignment', 'Parcel status']].concat(shown().map(r => [r.id, r.subject, r.merchant, r.created ? day(r.created) : '', r.status, r.priority, r.cons, r.pstatus]));
+const alertsLabel = () => $('alerts').textContent = localStorage.getItem('alerts') ? 'Alerts: On' : 'Enable alerts';
+$('alerts').onclick = async () => { if (localStorage.getItem('alerts')) localStorage.removeItem('alerts'); else if (await Notification.requestPermission() === 'granted') localStorage.setItem('alerts', '1'); alertsLabel(); };
+const schedule = () => { clearInterval(timer); const min = +$('auto').value; timer = min ? setInterval(monitor, min * 60000) : 0; localStorage.setItem('every', min); };
+$('auto').onchange = () => { schedule(); if (timer) monitor(); };
+$('auto').value = localStorage.getItem('every') || '0'; schedule();
+$('mon').onclick = monitor;
+$('stop').onclick = () => send({ type: 'stop' });
+$('full').onclick = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
+$('q').oninput = $('topic').onchange = $('asg').onchange = $('last').onchange = () => { page = 0; draw(); };
+$('prev').onclick = () => { page = Math.max(0, page - 1); draw(); };
+$('next').onclick = () => { page++; draw(); };
+$('openp').onclick = () => openAll(pageRows().map(r => link(r.id)));
+$('open').onclick = () => openAll(shown().map(r => link(r.id)));
+$('openr').onclick = () => openAll(shown().filter(F['Awaiting reply']).map(r => link(r.id)));
+$('ostop').onclick = () => opening++;
+$('copy').onclick = () => navigator.clipboard.writeText(shown().map(r => r.id).join('\n'));
+$('text').onclick = () => save('tickets.txt', table().map(x => x.join(' | ')).join('\r\n'));
+$('csv').onclick = () => save('tickets.csv', table().map(x => x.map(v => { let s = String(v ?? ''); if (/^[=+\-@]/.test(s)) s = "'" + s; return '"' + s.replace(/"/g, '""') + '"'; }).join(',')).join('\r\n'));
+$('bt').onclick = () => openAll(ids().map(link));
+$('bc').onclick = () => openAll(ids().map(i => 'https://dash.packzy.com/admin/consignment/single/' + i));
+$('todo').value = localStorage.getItem('todo') || ''; $('todo').oninput = () => localStorage.setItem('todo', $('todo').value);
+if (localStorage.getItem('at')) $('msg').textContent = 'Checked ' + new Date(+localStorage.getItem('at')).toLocaleString('en-GB');
+if (window.top !== window) $('alerts').hidden = true;      /* Chrome does not allow notification permission inside a frame */
+alertsLabel(); send({ type: 'ping' }); draw();
+}
+const firebaseConfig = {
+  apiKey: "AIzaSyCxJM5Pze7uFJxsm0uzD9MYmDjDPwdo-iA",
+  authDomain: "steadfast-82fb5.firebaseapp.com",
+  projectId: "steadfast-82fb5",
+  storageBucket: "steadfast-82fb5.firebasestorage.app",
+  messagingSenderId: "511355629489",
+  appId: "1:511355629489:web:55f1289553611cf7775790"
+};
+firebase.initializeApp(firebaseConfig);
+const auth = firebase.auth(), db = firebase.firestore(), g = id => document.getElementById(id);
+const say = t => g('info').textContent = t;
+const run = action => () => action(g('em').value.trim(), g('pw').value).catch(e => say(e.message));
+g('login').onclick = run((e, p) => auth.signInWithEmailAndPassword(e, p));
+g('signup').onclick = run((e, p) => auth.createUserWithEmailAndPassword(e, p));
+g('forgot').onclick = run(e => auth.sendPasswordResetEmail(e).then(() => say('Check your email.')));
+g('out').onclick = g('logout').onclick = () => auth.signOut().then(() => location.reload());
+let started = false, stopWatch = null;
+function open(user, isAdmin) {
+  if (localStorage.getItem('owner') !== user.uid) { ['rows', 'tally', 'at', 'todo', 'every'].forEach(k => localStorage.removeItem(k)); localStorage.setItem('owner', user.uid); }
+  g('gate').hidden = true; g('bar').hidden = false; g('who').textContent = user.email;
+  if (!started) { started = true; startDashboard(); }
+  if (isAdmin) {
+    g('admin').hidden = false;
+    db.collection('users').onSnapshot(list => g('users').replaceChildren(...list.docs.map(d => {
+      const row = document.createElement('div'), b = document.createElement('button'), ok = d.data().approved;
+      row.className = 'row'; row.append(d.data().email + (ok ? ' (approved) ' : ' (waiting) '), b);
+      b.textContent = ok ? 'Remove access' : 'Approve'; b.onclick = () => d.ref.update({ approved: !ok }).catch(e => alert(e.message));
+      return row;
+    })), e => g('users').textContent = e.message);
+  }
+}
+auth.onAuthStateChanged(async user => {
+  if (stopWatch) stopWatch();
+  g('form').hidden = !!user; g('out').hidden = !user;
+  if (!user) return say('Log in, or sign up and wait for approval.');
+  try {
+    if ((await db.doc('admins/' + user.uid).get()).exists) return open(user, true);
+    const ref = db.doc('users/' + user.uid);
+    if (!(await ref.get()).exists) await ref.set({ email: user.email, approved: false });
+    stopWatch = ref.onSnapshot(d => {
+      if (d.data() && d.data().approved) open(user, false);
+      else if (started) location.reload();
+      else say('Waiting for approval. Your ID: ' + user.uid);
+    });
+  } catch (e) { say(e.message + ' | Your ID: ' + user.uid); }
+});
+</script>
