@@ -1,4 +1,4 @@
-<!doctype html><meta charset="utf-8"><title>My Insider</title><link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTUiIGZpbGw9IiMxMjg2NWEiLz48cGF0aCBkPSJNMTQgMjBoMzZ2OWE1IDUgMCAwIDAgMCAxMHY3SDE0di03YTUgNSAwIDAgMCAwLTEweiIgZmlsbD0iI2ZmZiIvPjxwYXRoIGQ9Ik0yMyAzM2w2IDYgMTItMTMiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzEyODY1YSIgc3Ryb2tlLXdpZHRoPSI1IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L3N2Zz4K">
+<!doctype html><meta charset="utf-8"><title>Insider 2.0</title><link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTUiIGZpbGw9IiMxMjg2NWEiLz48cGF0aCBkPSJNMTQgMjBoMzZ2OWE1IDUgMCAwIDAgMCAxMHY3SDE0di03YTUgNSAwIDAgMCAwLTEweiIgZmlsbD0iI2ZmZiIvPjxwYXRoIGQ9Ik0yMyAzM2w2IDYgMTItMTMiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzEyODY1YSIgc3Ryb2tlLXdpZHRoPSI1IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L3N2Zz4K">
 <style>
 body{margin:0 auto;background:#000;color:#e8f2ee;font:14px system-ui,sans-serif;padding:20px;max-width:1100px}
 button,input,select,textarea{background:#0b1d17;color:inherit;border:1px solid #27443a;border-radius:8px;padding:9px 13px;font:inherit}
@@ -10,8 +10,8 @@ button:hover,select:hover{background:#f5a623;color:#000}
 tbody tr:hover{background:#1d3f8f}
 </style>
 <div id="gate" style="position:fixed;inset:0;z-index:99;background:#000;overflow:auto;padding:40px 20px">
-<div style="max-width:340px;margin:auto"><h2>My Insider</h2>
-<div id="form"><p><input id="em" type="email" placeholder="Email" style="width:100%;box-sizing:border-box"></p><p><input id="pw" type="password" placeholder="Password (6+ characters)" style="width:100%;box-sizing:border-box"></p>
+<div style="max-width:340px;margin:auto"><h2>Insider 2.0</h2>
+<div id="form" hidden><p><input id="em" type="email" placeholder="Email" style="width:100%;box-sizing:border-box"></p><p><input id="pw" type="password" placeholder="Password (6+ characters)" style="width:100%;box-sizing:border-box"></p>
 <div class="row"><button class="go" id="login">Log in</button><button id="signup">Sign up</button><button id="forgot">Forgot password</button></div></div>
 <p id="info">Loading...</p><button id="out" hidden>Log out</button></div></div>
 <div id="bar" class="row" hidden><span id="who"></span><button id="logout">Log out</button></div>
@@ -51,7 +51,7 @@ body{max-width:none!important;padding-left:230px!important}
 (() => {
   const make = (tag, text) => { const e = document.createElement(tag); if (text) e.textContent = text; return e; };
   const nav = make('nav'); nav.id = 'nav';
-  const brand = make('div'); brand.id = 'brand'; const img = make('img'); img.src = 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTUiIGZpbGw9IiMxMjg2NWEiLz48cGF0aCBkPSJNMTQgMjBoMzZ2OWE1IDUgMCAwIDAgMCAxMHY3SDE0di03YTUgNSAwIDAgMCAwLTEweiIgZmlsbD0iI2ZmZiIvPjxwYXRoIGQ9Ik0yMyAzM2w2IDYgMTItMTMiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzEyODY1YSIgc3Ryb2tlLXdpZHRoPSI1IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L3N2Zz4K'; img.width = 36; img.alt = ''; brand.append(img, 'My Insider'); nav.append(brand);
+  const brand = make('div'); brand.id = 'brand'; const img = make('img'); img.src = 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTUiIGZpbGw9IiMxMjg2NWEiLz48cGF0aCBkPSJNMTQgMjBoMzZ2OWE1IDUgMCAwIDAgMCAxMHY3SDE0di03YTUgNSAwIDAgMCAwLTEweiIgZmlsbD0iI2ZmZiIvPjxwYXRoIGQ9Ik0yMyAzM2w2IDYgMTItMTMiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzEyODY1YSIgc3Ryb2tlLXdpZHRoPSI1IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L3N2Zz4K'; img.width = 36; img.alt = ''; brand.append(img, 'Insider 2.0'); nav.append(brand);
   const bulk = make('section'), todo = make('section'), ins = make('section'), links = make('section'), main = make('section');
   const bt = document.getElementById('bulk'), td = document.getElementById('todo');
   bulk.append(bt.previousElementSibling, bt, document.getElementById('bt').parentElement);
@@ -69,7 +69,7 @@ body{max-width:none!important;padding-left:230px!important}
   const users = document.getElementById('admin'), usersBox = make('section'); usersBox.append(users);
   const pages = [['Dashboard', main], ['My Insights', ins], ['Bulk Tab Open', bulk], ['To-Do List', todo], ['Quick Links', links], ['Team Chat', make('section')], ['Support', make('section')], ['Users', usersBox]];
   pages[5][1].id = 'chat'; pages[6][1].id = 'help';
-  const show = i => pages.forEach(([, el], n) => { el.hidden = n !== i; nav.children[n + 1].className = n === i ? 'on' : ''; if (n === i && el === ins) drawInsights(); });
+  const show = i => pages.forEach(([, el], n) => { el.hidden = n !== i; const b = nav.querySelectorAll(':scope > button')[n]; if (b) b.className = n === i ? 'on' : ''; if (n === i && el === ins) drawInsights(); });
   pages.forEach(([name, el], i) => { const b = make('button', name); b.onclick = () => show(i); nav.append(b); document.body.insertBefore(el, document.querySelector('body > script')); });
   document.body.prepend(nav); show(0);
   window.addPage = (name, el) => { const i = pages.push([name, el]) - 1, b = make('button', name); b.onclick = () => show(i); el.hidden = true; nav.append(b); document.body.insertBefore(el, document.querySelector('body > script')); };
@@ -159,7 +159,7 @@ chrome.runtime.onMessage.addListener(m => {
       count(ids, !m.stopped && m.collected !== false);
       fresh = null; localStorage.setItem('rows', JSON.stringify(rows)); localStorage.setItem('at', Date.now());
       const news = rows.filter(F['Awaiting reply']).filter(r => !before.has(r.id + ':' + r.mTs)).length;
-      if (news && localStorage.getItem('alerts') && Notification.permission === 'granted') new Notification('My Insider', { body: news + ' new reply waiting' });
+      if (news && localStorage.getItem('alerts') && Notification.permission === 'granted') new Notification('Insider 2.0', { body: news + ' new reply waiting' });
       $('msg').textContent = 'Checked ' + new Date().toLocaleString('en-GB') + (bad.length ? ' (' + bad.length + ' could not be read)' : ''); draw();
     }
   });
@@ -210,6 +210,7 @@ const firebaseConfig = {
 };
 firebase.initializeApp(firebaseConfig);
 const auth = firebase.auth(), db = firebase.firestore(), g = id => document.getElementById(id);
+auth.setPersistence(firebase.auth.Auth.Persistence.SESSION);
 const say = t => g('info').textContent = t;
 const run = action => () => action(g('em').value.trim(), g('pw').value).catch(e => say(e.message));
 g('login').onclick = run((e, p) => auth.signInWithEmailAndPassword(e, p));
@@ -218,12 +219,12 @@ g('forgot').onclick = run(e => auth.sendPasswordResetEmail(e).then(() => say('Ch
 g('out').onclick = g('logout').onclick = () => auth.signOut().then(() => location.reload());
 let started = false, stopWatch = null;
 function open(user, isAdmin) {
-  if (localStorage.getItem('owner') !== user.uid) { ['rows', 'tally', 'at', 'todo', 'every', 'hist', 'pins', 'notes', 'rem', 'tpl', 'duty', 'profile'].forEach(k => localStorage.removeItem(k)); localStorage.setItem('owner', user.uid); }
+  if (localStorage.getItem('owner') !== user.uid) { ['rows', 'tally', 'at', 'todo', 'every', 'hist', 'pins', 'notes', 'rem', 'tpl', 'duty', 'profile', 'team'].forEach(k => localStorage.removeItem(k)); localStorage.setItem('owner', user.uid); }
   if (window.onMember) onMember(user, isAdmin);
   if (window.onShared && !window.sharedDone) { window.sharedDone = true; onShared(isAdmin); }
   g('gate').hidden = true; g('bar').hidden = false; g('who').textContent = user.email;
   if (!started) { started = true; startDashboard(); }
-  if (isAdmin) {
+  if (isAdmin && (window.me.role === 'owner' || (window.me.perms || {}).approve)) {
     g('admin').hidden = false;
     db.collection('users').onSnapshot(list => g('users').replaceChildren(...list.docs.map(d => {
       const row = document.createElement('div'), b = document.createElement('button'), ok = d.data().approved;
@@ -238,7 +239,8 @@ auth.onAuthStateChanged(async user => {
   g('form').hidden = !!user; g('out').hidden = !user;
   if (!user) return say('Log in, or sign up and wait for approval.');
   try {
-    if ((await db.doc('admins/' + user.uid).get()).exists) return open(user, true);
+    const adm = await db.doc('admins/' + user.uid).get();
+    if (adm.exists) { window.me = adm.data(); return open(user, true); }
     const ref = db.doc('users/' + user.uid);
     if (!(await ref.get()).exists) await ref.set({ email: user.email, approved: false });
     stopWatch = ref.onSnapshot(d => {
@@ -261,6 +263,7 @@ function onMember(user, isAdmin) {
     document.getElementById(id).append(make('h2', title), list, input, send, note);
     const col = db.collection(id), fail = e => note.textContent = e.message;
     send.onclick = () => { const text = input.value.trim(); if (!text) return; input.value = '';
+      if (id === 'help' && window.toSheet) toSheet('Support', '', text);
       col.add({ uid: user.uid, email: user.email, text, solved: false, at: firebase.firestore.FieldValue.serverTimestamp() }).catch(e => { input.value = text; fail(e); }); };
     input.onkeydown = e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); send.onclick(); } };
     col.orderBy('at', 'desc').limit(100).onSnapshot(snap => {
@@ -268,8 +271,8 @@ function onMember(user, isAdmin) {
         const m = d.data(), box = make('div'), head = make('small', m.email.split('@')[0] + ' · ' + (m.at ? m.at.toDate().toLocaleString('en-GB') : '...')), body = make('div', m.text), mine = m.uid === user.uid;
         box.style.cssText = 'margin:8px 0;padding:8px 10px;border-radius:8px;background:' + (mine ? '#0f3326' : '#10201b'); body.style.whiteSpace = 'pre-wrap'; head.style.color = '#3ddc97'; box.append(head, body);
         const button = (label, act) => { const b = make('button', label); b.onclick = () => act().catch(fail); box.append(b); };
-        if (id === 'help') { if (m.solved) head.append(' · Solved'); if (mine || isAdmin) button(m.solved ? 'Reopen' : 'Mark solved', () => d.ref.update({ solved: !m.solved })); }
-        if (mine || isAdmin) button('Delete', () => d.ref.delete());
+        if (id === 'help') { if (m.solved) head.append(' · Solved'); if (mine || window.can('support')) button(m.solved ? 'Reopen' : 'Mark solved', () => d.ref.update({ solved: !m.solved })); }
+        if (mine || window.can(id === 'help' ? 'support' : 'chat')) button('Delete', () => d.ref.delete());
         return box;
       }));
       list.scrollTop = list.scrollHeight;
@@ -355,11 +358,11 @@ function onMember(user, isAdmin) {
   /* 4: notice board, 7: hubs and contacts (shared, only the admin edits) */
   const nb = page('Notice Board'), hc = page('Hubs & Contacts');
   window.onShared = isAdmin => {
-    [[nb, 'notice', 'Notice for everyone'], [hc, 'contacts', 'One per line: name, phone, area']].forEach(([sec, id, hint]) => {
-      const q = id === 'contacts' ? input(sec, 'Search') : null, view = el('div', '', sec); view.style.whiteSpace = 'pre-wrap';
+    [[nb, 'notice', 'Notice for everyone'], [hc, 'contacts', 'Contacts: one per line'], [hc, 'hubs', 'Hubs: one per line'], [hc, 'warehouses', 'Warehouses: one per line'], [hc, 'care', 'Customer Care: one per line']].forEach(([sec, id, hint]) => {
+      if (id !== 'notice') el('h3', hint.split(':')[0], sec); const q = id !== 'notice' ? input(sec, 'Search') : null, view = el('div', '', sec); view.style.whiteSpace = 'pre-wrap';
       let text = '', edit; const show = () => view.textContent = q ? text.split('\n').filter(l => l.toLowerCase().includes(q.value.toLowerCase())).join('\n') : text;
       if (q) q.oninput = show;
-      if (isAdmin) { edit = input(sec, hint, 'area'); edit.style.height = '160px'; btn(sec, 'Publish', () => db.doc('shared/' + id).set({ text: edit.value }).catch(e => alert(e.message))); }
+      if (window.can(id === 'contacts' ? 'contacts' : id === 'notice' ? 'notice' : 'contacts')) { edit = input(sec, hint, 'area'); edit.style.height = '160px'; btn(sec, 'Publish', () => db.doc('shared/' + id).set({ text: edit.value }).catch(e => alert(e.message))); }
       db.doc('shared/' + id).onSnapshot(d => { text = (d.data() || {}).text || ''; if (edit) edit.value = text; show(); }, e => view.textContent = e.message);
     });
   };
@@ -368,5 +371,161 @@ function onMember(user, isAdmin) {
   btn(nav, 'বাংলা / English', () => { localStorage.setItem('lang', localStorage.getItem('lang') === 'bn' ? 'en' : 'bn'); lang(); });
   btn(nav, '🌙 / ☀️', () => { localStorage.setItem('theme', localStorage.getItem('theme') === 'light' ? 'dark' : 'light'); theme(); });
   lang(); theme();
+})();
+</script>
+
+<script>
+/* Team Monitor (admin only): reads each agent's ticket list through the extension's Admin Monitor */
+(() => {
+  const base = window.onShared;
+  window.onShared = isAdmin => {
+    base(isAdmin); if (!window.can('monitor')) return;
+    const el = (t, x, p) => { const e = document.createElement(t); if (x != null) e.textContent = x; if (p) p.append(e); return e; };
+    const sec = el('section'); el('h2', 'Team Monitor', sec);
+    const who = el('textarea', null, sec); who.placeholder = 'One agent per line: ID Name\n7301 Hasib'; who.style.height = '130px'; who.value = localStorage.getItem('team') || '';
+    const go = el('button', 'Check team', sec); go.className = 'go'; const stop = el('button', 'Stop', sec), state = el('p', '', sec), out = el('div', null, sec);
+    addPage('Team Monitor', sec);
+    let rows = null, names = {};
+    const send = m => window.postMessage(Object.assign({ source: 'insider-sup' }, m), location.origin);
+    stop.onclick = () => send({ type: 'stop' });
+    go.onclick = () => {
+      localStorage.setItem('team', who.value); names = {};
+      who.value.split('\n').forEach(l => { const m = l.trim().match(/^(\d+)\s*(.*)$/); if (m) names[m[1]] = m[2] || m[1]; });
+      if (!Object.keys(names).length) return state.textContent = 'Write at least one agent ID.';
+      rows = []; out.replaceChildren(); state.textContent = 'Checking...';
+      send({ type: 'start', params: { admins: Object.keys(names), amode: 'all', conc: 5 } });
+    };
+    window.addEventListener('message', e => {
+      const m = e.data; if (e.source !== window || !m || m.source !== 'insider-sup-ext' || !rows || m.list) return;
+      if (m.type === 'row') rows.push(m.row);
+      else if (m.type === 'progress') state.textContent = m.note || 'Read ' + (m.read || 0) + ' of ' + (m.tickets || '?');
+      else if (m.type === 'error') { state.textContent = m.message; rows = null; }
+      else if (m.type === 'done') {
+        const own = m.own || {}, list = rows.filter(r => !/closed|resolved/i.test(r.status || ''));
+        const data = Object.keys(names).map(id => { const all = list.filter(r => String(own[r.id] || r.adminId) === id); return { id, all, wait: all.filter(r => r.lastBy === 'merchant') }; }).sort((a, b) => b.wait.length - a.wait.length);
+        out.replaceChildren(...data.map(a => { const d = el('details'), err = (m.admins || []).find(x => x.id === a.id);
+          el('summary', names[a.id] + ' — tickets: ' + a.all.length + ', not replied: ' + a.wait.length + (err && err.err ? ' (' + err.err + ')' : ''), d).style.cssText = 'padding:10px;cursor:pointer';
+          a.wait.forEach(r => { const p = el('p', null, d), l = el('a', '#' + r.id, p); l.href = 'https://dash.packzy.com/admin/support?ticket_id=' + encodeURIComponent(r.id); l.target = '_blank'; p.append(' ' + (r.subject || '')); });
+          return d; }));
+        state.textContent = (m.stopped ? 'Stopped. ' : '') + 'Checked ' + new Date().toLocaleString('en-GB') + (m.failed && m.failed.length ? ' · could not read ' + m.failed.length : ''); rows = null;
+      }
+    });
+  };
+})();
+</script>
+
+<style>
+#bar{display:none!important}
+#nav{display:flex;flex-direction:column}#nav>*{flex-shrink:0}
+#foot{order:99;margin-top:auto;position:sticky;bottom:-14px;background:#07120f;border-top:1px solid #1c302a;padding:8px 0 10px}
+#nav #logout{text-align:center;color:#ff5c5c;border-color:#7f1d1d;background:#1a0b0b;font-weight:bold}
+#nav #logout:hover{background:#b91c1c;color:#fff}
+</style>
+<script>
+(() => { const foot = document.createElement('div'); foot.id = 'foot'; foot.append(document.getElementById('logout')); document.getElementById('nav').append(foot); })();
+</script>
+
+<style>
+#gate{display:flex;align-items:center;justify-content:center;gap:60px;flex-wrap:wrap;transition:background 1s}
+#gate[hidden]{display:none}#gate>div:last-child{margin:0!important;opacity:0;transform:translateY(20px);pointer-events:none;transition:.8s;padding:20px;border:1px solid #27443a;border-radius:16px;background:#07120f}
+#gate.on{background:radial-gradient(circle at 30% 35%,#0f4a32,#000 65%)!important}#gate.on>div:last-child{opacity:1;transform:none;pointer-events:auto}
+#gate.dim{filter:brightness(.75)}#gate.bad{background:radial-gradient(circle at 30% 35%,#5a1212,#000 65%)!important;animation:shake .4s}
+@keyframes shake{25%{translate:-10px}75%{translate:10px}}
+#lamp{width:170px;display:flex;flex-direction:column;align-items:center}#shade{width:150px;height:90px;background:#17231f;clip-path:polygon(20% 0,80% 0,100% 100%,0 100%);transition:.6s}
+.on #shade{background:linear-gradient(#b7ffd9,#2fbf7f)}#pole{width:8px;height:190px;background:#33423c}#foot2{width:100px;height:12px;border-radius:50%;background:#33423c}
+#cord{position:relative;top:-2px;left:40px;margin-bottom:-72px;width:30px;height:72px;border:0;background:linear-gradient(#999,#999) center top/2px 58px no-repeat!important}
+#cord:after{content:"";position:absolute;bottom:0;left:8px;width:14px;height:14px;border-radius:50%;background:#3ddc97}#cord:active{top:12px}
+#top{display:flex;gap:10px;align-items:center;justify-content:flex-end}#urgent{background:#7f1d1d;padding:10px;border-radius:8px;margin:8px 0}
+.dash{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:16px}@media(max-width:1100px){.dash{grid-template-columns:1fr}}
+.card{border:1px solid #1c302a;border-radius:12px;padding:12px;margin-bottom:12px}.two{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+#ayah{border-left:4px solid #3ddc97}
+</style>
+<script>
+(() => {
+  const $ = i => document.getElementById(i);
+  const el = (t, x, p) => { const e = document.createElement(t); if (x != null) e.textContent = x; if (p) p.append(e); return e; };
+  const btn = (p, t, f) => { const b = el('button', t, p); b.onclick = f; return b; };
+  window.can = p => !!window.me && (me.role === 'owner' || !!(me.perms && me.perms[p]));
+  const goto = name => [...document.querySelectorAll('#nav>button')].find(b => b.textContent.startsWith(name))?.click();
+  /* lamp login */
+  const gate = $('gate'), lamp = el('div'); lamp.id = 'lamp'; const shade = el('div', null, lamp); shade.id = 'shade';
+  const cord = btn(lamp, '', () => gate.classList.toggle('on')); cord.id = 'cord'; cord.title = 'Pull the cord'; el('div', null, lamp).id = 'pole'; el('div', null, lamp).id = 'foot2'; el('small', 'Pull the cord', lamp); gate.prepend(lamp);
+  const pw = $('pw'); pw.onfocus = () => gate.classList.add('dim'); pw.onblur = () => gate.classList.remove('dim');
+  btn(pw.parentElement, '👁', () => pw.type = pw.type === 'password' ? 'text' : 'password'); pw.style.width = '80%';
+  new MutationObserver(() => { if (/Firebase|error/i.test($('info').textContent)) { gate.classList.add('on', 'bad'); setTimeout(() => gate.classList.remove('bad'), 900); } }).observe($('info'), { childList: true });
+  el('small', 'STEADFAST · Rangpur', gate.lastElementChild);
+  /* website report form to Google Sheet */
+  let sheet = '';
+  window.toSheet = (type, ticket, details) => { if (sheet) fetch(sheet, { method: 'POST', mode: 'no-cors', body: JSON.stringify({ type, ticket, details, by: firebase.auth().currentUser.email }) }).catch(() => {}); return !!sheet; };
+  const base = window.onShared;
+  window.onShared = isAdmin => {
+    base(isAdmin);
+    const uid = firebase.auth().currentUser.uid, mail = firebase.auth().currentUser.email, fail = e => console.warn(e.message);
+    const shared = (id, fn) => db.doc('shared/' + id).onSnapshot(d => fn((d.data() || {}).text || ''), fail);
+    const editor = (p, id, hint) => { const t = el('textarea', null, p); t.placeholder = hint; btn(p, 'Publish', () => db.doc('shared/' + id).set({ text: t.value }).catch(e => alert(e.message))); return t; };
+    const page = name => { const s = el('section'); el('h2', name, s); addPage(name, s); return s; };
+    /* header, urgent banner, verse, prayer times */
+    const main = $('today').parentElement, top = el('div'); top.id = 'top'; const ann = el('span', '', top), mineBtn = btn(top, 'My Profile', () => goto('Profile'));
+    const urgent = el('div'); urgent.id = 'urgent'; urgent.hidden = true;
+    const ayah = el('div'); ayah.id = 'ayah'; ayah.className = 'card'; const pray = el('div'); pray.className = 'card';
+    const grid = el('div'); grid.className = 'dash'; const left = el('div', null, grid), side = el('aside', null, grid);
+    left.append(ayah, ...main.childNodes); main.append(top, urgent, grid); side.append(pray);
+    shared('banner', t => { ann.textContent = t ? '📢 ' + t.slice(0, 60) : ''; urgent.replaceChildren(); urgent.hidden = !t || localStorage.getItem('read') === t; el('b', t + ' ', urgent); btn(urgent, 'পড়েছি', () => { localStorage.setItem('read', t); urgent.hidden = true; }); });
+    const verse = () => { if (document.hidden) return; fetch('https://api.alquran.cloud/v1/ayah/' + (1 + Math.floor(Math.random() * 6236)) + '/bn.bengali').then(r => r.json()).then(j => { ayah.replaceChildren(); el('b', '“' + j.data.text + '”', ayah); el('div', 'সূরা ' + j.data.surah.englishName + ', আয়াত ' + j.data.surah.number + ':' + j.data.numberInSurah, ayah); }).catch(() => ayah.textContent = 'আয়াত আনা যায়নি'); };
+    verse(); setInterval(verse, 15000);
+    fetch('https://api.aladhan.com/v1/timingsByCity?city=Rangpur&country=Bangladesh&method=1&school=1').then(r => r.json()).then(j => { el('b', 'নামাজের সময় · রংপুর', pray); [['Fajr', 'ফজর'], ['Dhuhr', 'যোহর'], ['Asr', 'আসর'], ['Maghrib', 'মাগরিব'], ['Isha', 'এশা']].forEach(([k, n]) => el('div', n + '  ' + j.data.timings[k], pray)); }).catch(() => el('div', 'সময় আনা যায়নি', pray));
+    /* directory, ticket report, ticket sector, online */
+    const dir = el('div', null, side); dir.className = 'card two';
+    [['hubs', 'Hubs'], ['warehouses', 'Warehouses'], ['care', 'Customer Care'], ['contacts', 'Contacts']].forEach(([id, n]) => { const b = btn(dir, n, () => goto('Hubs')); shared(id, t => b.textContent = t.split('\n').filter(x => x.trim()).length + ' ' + n); });
+    btn(side, '📄 Ticket Report', () => goto('Ticket Report'));
+    const sector = el('div', null, side); sector.className = 'card';
+    const drawSector = () => { let h = {}; try { h = JSON.parse(localStorage.getItem('hist')) || {}; } catch (e) {} const n = new Date(), m = n.getFullYear() + '-' + String(n.getMonth() + 1).padStart(2, '0'), sum = [0, 0]; Object.keys(h).filter(k => k.startsWith(m)).forEach(k => { sum[0] += h[k][0]; sum[1] += h[k][1]; });
+      sector.replaceChildren(); el('b', 'Ticket Sector', sector); [...$('today').children].forEach(x => el('div', x.textContent, sector)); el('div', 'This month: assign ' + sum[0] + ', closed ' + sum[1], sector); };
+    drawSector(); setInterval(drawSector, 5000);
+    const online = el('div', null, side); online.className = 'card';
+    /* profiles and presence */
+    const pf = [...document.querySelectorAll('section')].find(s => /Profile|প্রোফাইল/.test(s.querySelector('h2')?.textContent)); pf.replaceChildren(); el('h2', 'Profile', pf);
+    const nm = el('input', null, pf); nm.placeholder = 'Name'; const ph = el('input', null, pf); ph.type = 'file'; ph.accept = 'image/*'; const ttl = el('p', '', pf);
+    let mine = {}, members = [];
+    const card = el('div'); card.id = 'me'; $('brand').after(card);
+    const save = d => db.doc('members/' + uid).set(d, { merge: true }).catch(fail);
+    btn(pf, 'Save', () => { const f = ph.files[0]; if (!f) return save({ name: nm.value.slice(0, 60) }); createImageBitmap(f).then(img => { const c = el('canvas'); c.width = c.height = 96; const s = Math.min(img.width, img.height); c.getContext('2d').drawImage(img, (img.width - s) / 2, (img.height - s) / 2, s, s, 0, 0, 96, 96); save({ name: nm.value.slice(0, 60), photo: c.toDataURL('image/jpeg', .8) }); }); });
+    const titles = el('div', null, pf);
+    const beat = () => save({ email: mail, seen: firebase.firestore.FieldValue.serverTimestamp() }); beat(); setInterval(beat, 60000);
+    db.collection('members').onSnapshot(s => {
+      members = s.docs.map(d => Object.assign({ id: d.id }, d.data())); mine = members.find(m => m.id === uid) || {};
+      if (document.activeElement !== nm) nm.value = mine.name || ''; ttl.textContent = 'Job title: ' + (mine.title || '(set by admin)');
+      card.replaceChildren(); mineBtn.textContent = 'My Profile';
+      if (mine.photo) [card, mineBtn].forEach(p => { const i = el('img', null, p); i.src = mine.photo; i.width = p === card ? 44 : 22; i.style.borderRadius = '50%'; });
+      el('div', mine.name || mail.split('@')[0], card); el('small', mine.title || '', card);
+      online.replaceChildren(); el('b', 'Online', online); members.filter(m => m.seen && Date.now() - m.seen.toMillis() < 150000).forEach(m => el('div', '🟢 ' + (m.name || (m.email || '').split('@')[0]), online));
+      titles.replaceChildren(); if (window.me) members.forEach(m => btn(el('p', (m.name || m.email) + ' — ' + (m.title || '') + ' ', titles), 'Set title', () => { const t = prompt('Job title', m.title || ''); if (t !== null) db.doc('members/' + m.id).set({ title: t }, { merge: true }).catch(e => alert(e.message)); }));
+    }, fail);
+    /* ticket report, files and links */
+    const rp = page('Ticket Report'), t1 = el('input', null, rp); t1.placeholder = 'Ticket or consignment ID'; const t2 = el('textarea', null, rp); t2.placeholder = 'Problem details'; const st = el('p', '', rp);
+    btn(rp, 'Submit', () => { if (!t2.value.trim()) return; if (!toSheet('Ticket Report', t1.value, t2.value)) return st.textContent = 'Google Sheet is not connected yet.'; t1.value = t2.value = ''; st.textContent = 'Sent. Check the sheet to confirm.'; });
+    if (me && me.role === 'owner') { el('h3', 'Google Sheet link (Apps Script URL)', rp); const u = editor(rp, 'sheet', 'https://script.google.com/macros/s/.../exec'); shared('sheet', t => u.value = t); }
+    shared('sheet', t => sheet = /^https:\/\/script\.google\.com\//.test(t.trim()) ? t.trim() : '');
+    const fl = page('Files & Links'), view = el('div', null, fl);
+    const ed = can('notice') ? editor(fl, 'links', 'One per line: name https://link') : null;
+    shared('links', t => { if (ed) ed.value = t; view.replaceChildren(); t.split('\n').filter(x => x.trim()).forEach(line => { const m = line.match(/https?:\/\/\S+/), p = el('p', null, view); if (!m) return el('span', line, p); const a = el('a', line.replace(m[0], '').trim() || m[0], p); a.href = m[0]; a.target = '_blank'; }); });
+    if (can('notice')) { el('h3', 'Urgent announcement', fl); const b = editor(fl, 'banner', 'Shown to everyone. Empty it to remove.'); shared('banner', t => b.value = t); }
+    /* notifications without sound: Team Chat for all, Support for support admins */
+    if (window.Notification && Notification.permission === 'default') document.addEventListener('click', () => Notification.requestPermission(), { once: true });
+    [['chat', 'Team Chat', true], ['help', 'Support', can('support')]].forEach(([id, name, wanted]) => {
+      if (!wanted) return; let first = true, unread = 0; const b = [...document.querySelectorAll('#nav>button')].find(x => x.textContent === name || x.textContent === (id === 'chat' ? 'টিম চ্যাট' : 'সাপোর্ট'));
+      b?.addEventListener('click', () => { unread = 0; b.textContent = name; });
+      db.collection(id).orderBy('at', 'desc').limit(1).onSnapshot(s => { s.docChanges().forEach(c => { const m = c.doc.data(); if (first || c.type !== 'added' || m.uid === uid) return; if (b && $(id).hidden) b.textContent = name + ' (' + ++unread + ')'; if (window.Notification && Notification.permission === 'granted') new Notification(name, { body: m.text.slice(0, 100), silent: true }); }); first = false; }, fail);
+    });
+    /* owner: give up to two admins chosen permissions */
+    if (me && me.role === 'owner') {
+      const box = el('div', null, $('admin')), P = { approve: 'Approve users', monitor: 'Team Monitor', notice: 'Notice, links, banner', contacts: 'Hubs & Contacts', support: 'Support', chat: 'Delete chat' };
+      let users = [], admins = {};
+      const draw = () => { box.replaceChildren(); el('h3', 'Admins (max 2)', box); users.filter(u => u.approved && u.id !== uid).forEach(u => { const p = el('p', u.email + ': ', box); Object.entries(P).forEach(([k, n]) => { const l = el('label', n + ' ', p), c = el('input'); c.type = 'checkbox'; c.checked = !!admins[u.id]?.perms?.[k]; l.prepend(c);
+        c.onchange = () => { if (c.checked && !admins[u.id] && Object.values(admins).filter(a => a.role !== 'owner').length >= 2) { c.checked = false; return alert('Only 2 extra admins'); } const perms = Object.assign({}, admins[u.id]?.perms, { [k]: c.checked }), ref = db.doc('admins/' + u.id); (Object.values(perms).some(Boolean) ? ref.set({ role: 'admin', perms }) : ref.delete()).catch(e => alert(e.message)); }; }); }); };
+      db.collection('users').onSnapshot(s => { users = s.docs.map(d => Object.assign({ id: d.id }, d.data())); draw(); }, fail);
+      db.collection('admins').onSnapshot(s => { admins = Object.fromEntries(s.docs.map(d => [d.id, d.data()])); draw(); }, fail);
+    }
+  };
 })();
 </script>
