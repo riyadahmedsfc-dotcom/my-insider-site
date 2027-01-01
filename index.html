@@ -713,3 +713,49 @@ textarea{border-radius:16px}
 tbody tr{transition:background .2s}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
+<style>
+/* logout sits after the last menu item instead of floating over the list */
+#foot{position:static!important;background:transparent!important;border:0;box-shadow:none;padding:12px 0 0;margin-top:12px}
+#nav{overflow-x:hidden}
+#nav button{padding:6px 10px}
+.grp{margin:8px 10px 2px}
+</style>
+<style>
+/* cleaner emerald palette: no amber, higher contrast */
+html{background:radial-gradient(55% 60% at 100% 0,#12595a,transparent 70%),radial-gradient(55% 60% at 0 0,#0f5c40,transparent 70%),#07201a;background-attachment:fixed}
+#nav{background:linear-gradient(170deg,#0f3d30e6,#08251ee6)}
+#top{background:#0b2e25e6}
+body>section{background:#ffffff06}
+#today span,#cards button,.wrap,.card{background:#0d3329cc;border-color:#7fe3bb2e}
+#cards button:hover,#today span:hover{background:#134536}
+#cards .on{background:#17805c;border-color:#8ff0c6}
+#today b,#cards b{color:#fff}
+#today small,#cards button,#msg,#ayah{color:#b5d8ca}
+#cards .on{color:#fff}
+.go,.go:hover{background:#1fa876;border-color:#1fa876;color:#04150f;font-weight:600}
+</style>
+<style>
+/* corporate neutral theme */
+:root{--line:#262b33;--panel:#171a20;--mint:#22a06b}
+html{background:#0f1115}
+body{color:#e4e7ec}
+#nav{background:#14171c;border:0;border-right:1px solid var(--line);border-radius:0;left:0;top:0;bottom:0;width:222px;box-shadow:none;backdrop-filter:none}
+#nav button{color:#a7afbb;border-radius:8px}
+#nav button:hover{transform:none;background:#1e222a;color:#fff}
+#nav button.on{background:#1d2a25;border-color:transparent;box-shadow:inset 3px 0 var(--mint);color:#fff}
+.grp{color:#6b7380}
+body>section{background:transparent;border:0;box-shadow:none;backdrop-filter:none;padding:0 4px}
+#top{background:var(--panel);border-radius:10px;box-shadow:none;backdrop-filter:none}
+#today span,#cards button,.wrap,.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;box-shadow:none}
+#today span,#today span:hover{border-top:1px solid var(--line)}
+#cards button:hover,#today span:hover{transform:none;background:#1e222a}
+#cards .on{background:#1d2a25;border-color:var(--mint)}
+#today small,#cards button,#msg,#ayah{color:#98a1ae}
+#cards .on{color:#fff}
+button,select,input,textarea,#nav button,#cards button{border-radius:8px}
+button,select,input,textarea{background:#1b1f26;border-color:#2e343e}
+#find{background:transparent;border:0}
+.go,.go:hover{background:#22a06b;border-color:#22a06b;color:#fff}
+#ayah{border-left:3px solid var(--mint)}
+</style>
+<style>@media(max-width:700px){#nav{width:auto;border-right:0;border-bottom:1px solid var(--line)}}</style>
