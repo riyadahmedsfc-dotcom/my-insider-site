@@ -1292,68 +1292,81 @@ html #cards button.on{background:color-mix(in srgb,var(--accent) 25%,var(--panel
   for (let i = 0; i < 4; i++) h += '<i class="cloud" style="top:' + (7 + i * 10) + '%;animation-duration:' + (60 + i * 17) + 's!important;animation-delay:-' + i * 23 + 's!important"></i>';
   sky.innerHTML = h; const rain = document.createElement('div'); rain.id = 'rain'; gate.prepend(rain, sky);
 
-  /* delivery: starts when the boy leaves to fetch the panel */
+  /* delivery: lane on the footpath, bike on the road, people in side view */
   const NS = 'http://www.w3.org/2000/svg', act = document.createElementNS(NS, 'svg'); act.id = 'act';
   const C = (x, y, r, f) => '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="' + f + '"/>';
-  const R = (x, y, w, h, f) => '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="4" fill="' + f + '"/>';
-  const person = (id, shirt, cap, label) => '<g id="' + id + '"><g class="l1">' + R(-7, -42, 7, 42, '#26333f') + '</g><g class="l2">' + R(1, -42, 7, 42, '#3a4c5f') + '</g>' + R(-12, -78, 24, 40, shirt) + (label ? '<text y="-54" text-anchor="middle" font-family="Arial" font-size="5" font-weight="bold" fill="#fff">STEADFAST</text>' : '')
-    + C(0, -90, 12, '#e8ae84') + '<path d="M-12 -93a12 12 0 0 1 24 0z" fill="' + cap + '"/>' + C(-4, -88, 1.6, '#222') + C(4, -88, 1.6, '#222') + '<line class="arm" y1="-70" stroke="' + shirt + '" stroke-width="7" stroke-linecap="round"/><circle class="hand" r="4.5" fill="#e8ae84"/></g>';
+  const R = (x, y, w, h, f) => '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="3" fill="' + f + '"/>';
+  const P = (pts, f) => '<polygon points="' + pts + '" fill="' + f + '"/>';
+  const limb = (c, col, w) => '<polyline class="' + c + '" fill="none" stroke="' + col + '" stroke-width="' + w + '" stroke-linecap="round" stroke-linejoin="round"/>';
+  const person = (id, shirt, hair) => '<g id="' + id + '">' + limb('lb', '#26333f', 7) + limb('ab', shirt, 5.5) + '<g class="body">' + limb('lf', '#3a4c5f', 7) + R(-8, -82, 16, 38, shirt)
+    + C(1, -93, 10, '#e8ae84') + '<path d="M-9 -93a10 10 0 0 1 20 -3l-8 -1-6 9z" fill="' + hair + '"/>' + C(7, -93, 1.4, '#222') + '</g>' + limb('af', shirt, 6) + '<circle class="h" r="3.5" fill="#e8ae84"/></g>';
   const wheel = x => C(x, 70, 15, '#0a0a0a') + C(x, 70, 7, '#b8c0c7');
-  act.innerHTML = '<g id="all"><g id="lane">' + R(-36, -190, 72, 190, '#05080c') + R(-44, -198, 8, 198, '#33414f') + R(36, -198, 8, 198, '#33414f') + R(-44, -204, 88, 14, '#33414f') + '<text y="-193" text-anchor="middle" font-size="10" fill="#ffd23f">গলি</text></g>'
-    + '<g id="mb">' + R(74, 18, 38, 34, '#12865a') + '<text id="bl" x="93" y="38" text-anchor="middle" font-family="Arial" font-size="6.5" font-weight="bold" fill="#fff">STEADFAST</text><path d="M22 66l14-26 10 2 6 14h30l14 10z" fill="#c0392b"/><path d="M38 40l-10-6" stroke="#aaa" stroke-width="4"/>'
-    + '<g id="rider"><path d="M52 52l-6-16 14-18 12 4-6 18 10 14z" fill="#12865a"/>' + C(60, 12, 10, '#e8ae84') + '<path d="M49 11a11 11 0 0 1 22 0z" fill="#0b5c41"/></g>' + wheel(24) + wheel(94) + '</g>'
-    + person('cus', '#c0567a', '#2b1a12') + person('man', '#12865a', '#0b5c41', true) + '<g id="ph">' + R(-5, -9, 10, 18, '#111') + R(-3, -7, 6, 13, '#7dd3fc') + '</g><g id="pk">' + R(-11, -9, 22, 18, '#c98f4e') + R(-2, -9, 4, 18, '#f3ddb5') + '</g></g>';
+  act.innerHTML = '<g id="all"><g id="lane">' + R(-48, -178, 96, 178, '#33414f') + R(-42, -172, 84, 172, '#070a10') + P('-42,-172 -18,-140 -18,-22 -42,0', '#18222d') + P('42,-172 18,-140 18,-22 42,0', '#121a23') + P('-42,0 -18,-22 18,-22 42,0', '#3b4148')
+    + R(-18, -140, 36, 118, '#1c2430') + C(0, -126, 16, '#ffd23f22') + C(0, -126, 4, '#ffd23f') + R(-20, -196, 40, 15, '#12865a') + '<text y="-185" text-anchor="middle" font-size="10" fill="#fff">গলি</text></g>'
+    + person('cus', '#c0567a', '#2b1a12') + person('man', '#12865a', '#0b5c41')
+    + '<g id="ph">' + R(-3, -6, 6, 12, '#7dd3fc') + '</g><g id="pk">' + R(-8, -7, 16, 14, '#c98f4e') + R(-1.5, -7, 3, 14, '#f3ddb5') + '</g>'
+    + '<g id="mb">' + R(74, 18, 38, 34, '#12865a') + '<text x="93" y="38" text-anchor="middle" font-family="Arial" font-size="6.5" font-weight="bold" fill="#fff">STEADFAST</text><path d="M22 66l14-26 10 2 6 14h30l14 10z" fill="#c0392b"/><path d="M38 40l-10-6" stroke="#aaa" stroke-width="4"/>'
+    + '<g id="rider"><path d="M52 52l-6-16 14-18 12 4-6 18 10 14z" fill="#12865a"/>' + C(60, 12, 10, '#e8ae84') + '<path d="M49 11a11 11 0 0 1 22 0z" fill="#0b5c41"/></g>' + wheel(24) + wheel(94) + '</g></g>';
   scene.after(act);
-  const truck = $('truck'); truck.style.position = 'fixed'; act.after(truck);   /* truck drives in front */
-  const q = s => act.querySelector(s), mix = (a, b, p) => a + (b - a) * p, seg = (t, a, b) => Math.max(0, Math.min(1, (t - a) / (b - a)));
+  const truck = $('truck'); truck.style.position = 'fixed'; act.after(truck);
+  const q = s => act.querySelector(s), mix = (a, b, p) => a + (b - a) * p;
+  const seg = (t, a, b) => { const p = Math.max(0, Math.min(1, (t - a) / (b - a))); return p * p * (3 - 2 * p); };
   const show = (id, on) => q(id).style.display = on ? '' : 'none';
-  const at = (id, x, y, s = 1, sx = s) => q(id).setAttribute('transform', 'translate(' + x + ' ' + y + ') scale(' + sx + ' ' + s + ')');
-  const pose = (id, x, y, s, walking, hx, hy, t) => {
-    const g = q(id); at(id, x, y, s);
-    const a = walking ? Math.sin(t * 9) * 24 : 0;
-    g.querySelector('.l1').setAttribute('transform', 'rotate(' + a + ' 0 -40)'); g.querySelector('.l2').setAttribute('transform', 'rotate(' + -a + ' 0 -40)');
-    for (const [el, xa, ya] of [['.arm', 'x2', 'y2'], ['.hand', 'cx', 'cy']]) { const n = g.querySelector(el); n.setAttribute(xa, hx); n.setAttribute(ya, hy); }
+  const at = (id, x, y, s = 1) => q(id).setAttribute('transform', 'translate(' + x + ' ' + y + ') scale(' + s + ')');
+  /* two-bone joint: where the knee or elbow goes */
+  const joint = (ax, ay, bx, by, len, side) => { const dx = bx - ax, dy = by - ay, d = Math.hypot(dx, dy) || 1, h = Math.sqrt(Math.max(0, len * len - d * d / 4)); return [(ax + bx) / 2 - dy / d * h * side, (ay + by) / 2 + dx / d * h * side]; };
+  const pose = (id, x, y, s, dir, walk, front, back, t) => {
+    const g = q(id), ph = t * 7, bob = walk ? -Math.abs(Math.cos(ph)) * 2 : 0;
+    g.setAttribute('transform', 'translate(' + x + ' ' + y + ') scale(' + dir * s + ' ' + s + ')');
+    g.querySelector('.body').setAttribute('transform', 'translate(0 ' + bob + ')');
+    const draw = (c, a, b, len, side) => g.querySelector(c).setAttribute('points', [a, joint(a[0], a[1], b[0], b[1], len, side), b].join(' '));
+    [['.lf', 0], ['.lb', Math.PI]].forEach(([c, o]) => draw(c, [0, -46], walk ? [Math.sin(ph + o) * 14, -Math.max(0, Math.cos(ph + o)) * 8] : [c === '.lf' ? 3 : -3, 0], 23.2, -1));
+    const sw = walk ? Math.sin(ph) * 10 : 0, f = front || [2 - sw, -45], b = back || [sw - 2, -45];
+    draw('.af', [0, -76 + bob], f, 17, 1); draw('.ab', [0, -76 + bob], b, 17, 1);
+    const h = g.querySelector('.h'); h.setAttribute('cx', f[0]); h.setAttribute('cy', f[1]);
   };
+  let trucking = false;
   const frame = now => {
     requestAnimationFrame(frame);
-    const r = { left: card.offsetLeft, bottom: card.offsetTop + card.offsetHeight }, from = +gate.dataset.fetch;   /* resting place, not the box while it is being dragged */
-    act.style.display = !from || gate.hidden || r.left < 340 ? 'none' : '';
-    if (!from) return;
-    const t = Math.max(0, (now - from) / 1000) % 20, ground = r.bottom + 62;
-    const room = r.left - 175, k = Math.min(1, room / 336), b = Math.max(0, room - 336), S = 1.6;
-    q('#all').setAttribute('transform', 'translate(0 ' + ground * (1 - k) + ') scale(' + k + ')');
-    const park = b + 1, seat = park + 92, beside = b + 166, meetM = b + 196, meetC = b + 238, door = b + 301;
-    at('#lane', door, ground);
+    const A = card.offsetLeft, F = card.offsetTop + card.offsetHeight, from = +gate.dataset.fetch;
+    const on = from && !gate.hidden && A >= 340;
+    act.style.display = on ? '' : 'none';
+    if (!on) { if (trucking) { truck.style.removeProperty('animation'); truck.style.removeProperty('left'); trucking = false; } return; }
+    const t = Math.max(0, (now - from) / 1000) % 22, k = Math.min(1, A / 511), S = 1.15;
+    /* the truck only drives once the delivery is over */
+    trucking = true; truck.style.setProperty('animation', 'none', 'important'); truck.style.setProperty('left', (t > 17 ? mix(-380, innerWidth + 60, (t - 17) / 5) : -900) + 'px', 'important');
+    q('#all').setAttribute('transform', 'translate(' + A * (1 - k) + ' ' + F * (1 - k) + ') scale(' + k + ')');
+    const L = A - 305, park = L - 45, road = F + 98, seatX = park + 62, seatY = road - 34;
+    at('#lane', L, F);
 
-    /* bike: in from the left, waits, leaves to the left */
-    const come = 1 - Math.pow(1 - seg(t, 0, 2.5), 2), go = Math.pow(seg(t, 13.6, 16), 2), leaving = t > 13.4;
-    const bx = leaving ? mix(park, -300, go) : mix(-300, park, come);
-    at('#mb', leaving ? bx : bx + 121 * 1.4, ground - 85 * 1.4, 1.4, leaving ? 1.4 : -1.4);
-    q('#bl').setAttribute('transform', leaving ? '' : 'translate(186 0) scale(-1 1)');
-    const off = t > 4.2 && t < 13.2; show('#rider', !off);
+    const come = seg(t, 0, 3.2), go = seg(t, 13.8, 17);
+    at('#mb', t > 13.4 ? mix(park, -260, go) : mix((innerWidth - A * (1 - k)) / k + 20, park, come), road - 85 * 1.1, 1.1);
+    const off = t > 3.8 && t < 13.4; show('#rider', !off); show('#man', off);
 
-    /* rider: get down, walk, handshake, hug, walk back, get on */
-    const down = seg(t, 4.2, 5), walkIn = seg(t, 5, 5.8), walkBack = seg(t, 11.6, 12.4), up = seg(t, 12.4, 13.2);
-    const hug = seg(t, 9.2, 9.8) - seg(t, 11, 11.6), shake = t > 7.4 && t < 9.2, bob = shake ? Math.sin(t * 14) * 4 : 0;
-    const mx = (t < 11.6 ? mix(mix(seat, beside, down), meetM, walkIn) : mix(mix(meetM, beside, walkBack), seat, up)) + hug * 11;
-    const my = ground - 30 * (t < 11.6 ? 1 - down : up) - Math.sin((t < 11.6 ? down : up) * Math.PI) * 18;
+    const down = seg(t, 3.8, 4.8), up = seg(t, 12.4, 13.4), step = seg(t, 9.6, 10.3) - seg(t, 11.6, 12.2);
+    const meetM = L + 30, meetC = L - 25, close = step * 16;
+    const onFoot = t < 11 ? down : 1 - up;
+    const mx = (t < 11 ? mix(seatX, meetM, seg(t, 4.8, 5.8)) : mix(meetM, seatX, seg(t, 12.2, 12.8))) - close;
+    const my = mix(seatY, F, onFoot) - Math.sin(onFoot * Math.PI) * 14;
 
-    /* customer: out of the lane with a phone, back with the parcel */
-    const out = seg(t, 2.5, 4.5), home = seg(t, 11.6, 13.8), inn = out - home;
-    const cx = mix(door, meetC, inn) - hug * 11, cs = S * mix(.8, 1, inn), cy = ground - (1 - inn) * 22;
-    show('#man', off); show('#cus', t > 2.5 && t < 13.8);
-    q('#cus').style.opacity = Math.min(1, inn * 4);
+    const out = seg(t, 1.8, 4.6), home = seg(t, 12.4, 15), inn = out - home;
+    const cx = mix(L, meetC, inn) + close, cy = F - (1 - inn) * 18, cs = S * mix(.7, 1, inn);
+    show('#cus', t > 1.8 && t < 15); q('#cus').style.opacity = Math.min(1, inn * 3);
 
-    const give = seg(t, 6, 7.2);
-    const mHand = hug > 0 ? [mix(13, 24, hug), -62] : shake ? [13, -55 + bob] : t > 5.8 && t < 7.4 ? [14, -58] : [10, -42];
-    const cHand = hug > 0 ? [-mix(13, 24, hug), -66] : shake ? [-13, -55 + bob] : t > 6 && t < 7.4 ? [-14, -58] : t < 6 ? [-12, -62] : [-10, -42];
-    pose('#man', mx, my, S, (walkIn > 0 && walkIn < 1) || (walkBack > 0 && walkBack < 1), mHand[0], mHand[1], t);
-    pose('#cus', cx, cy, cs, (out > 0 && out < 1) || (home > 0 && home < 1), cHand[0], cHand[1], t);
-    show('#ph', t > 2.5 && t < 6); q('#ph').style.opacity = Math.min(1, inn * 4);
-    at('#ph', cx - 12 * cs, cy - 66 * cs, 1.2);
-    show('#pk', t > 5 && t < 13.8); q('#pk').style.opacity = t > 11.6 ? Math.min(1, inn * 4) : 1;
-    const held = t > 7.2;
-    at('#pk', held ? cx + 13 * cs : mix(mx + 24, cx - 22, give), held ? cy - 55 * cs : ground - 92, 1.4);
+    const shake = t > 7.6 && t < 9.4 ? [24, -60 + Math.sin(t * 13) * 4] : null;
+    const hug = step > .15, pat = t > 10.5 && t < 11.4 ? Math.sin(t * 18) * 3 : 0;
+    const give = t > 5.9 && t < 7.4, have = t >= 6.7;
+    const mFront = hug ? [25 * step, -72 + pat] : shake || (give ? [22, -58] : t > 4.8 && t < 5.9 ? [14, -56] : null);
+    const mBack = hug ? [23 * step, -60] : null;
+    const cFront = hug ? [25 * step, -68 - pat] : shake || (give ? [22, -58] : t < 5.9 && t > 1.8 ? [13, -68] : null);
+    const cBack = hug ? [23 * step, -57] : have ? [-12, -52] : null;
+    const walkM = (t > 4.8 && t < 5.8) || (t > 12.2 && t < 12.8), walkC = (t > 1.8 && t < 4.6) || (t > 12.4 && t < 15);
+    pose('#man', mx, my, S, t > 12.2 && t < 12.8 ? 1 : -1, walkM, mFront, mBack, t);
+    pose('#cus', cx, cy, cs, t > 12.4 ? -1 : 1, walkC, cFront, t > 12.4 ? [12, -54] : cBack, t);
+    show('#ph', t > 1.8 && t < 5.9); q('#ph').style.opacity = Math.min(1, inn * 3); at('#ph', cx + 15 * cs, cy - 71 * cs);
+    show('#pk', t > 4.8 && t < 15); q('#pk').style.opacity = t > 12.4 ? Math.min(1, inn * 3) : 1;
+    const p = seg(t, 6.3, 7.1), dirC = t > 12.4 ? -1 : 1;
+    at('#pk', have && !give ? cx + (t > 12.4 ? 14 * dirC : -15) * cs : mix(mx - 20 * S, meetC + 20 * S, p), have && !give ? cy - 50 * cs : my - 58 * S, 1.1);
   };
   requestAnimationFrame(frame);
 
