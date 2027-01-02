@@ -1250,3 +1250,108 @@ html #cards button.on{background:color-mix(in srgb,var(--accent) 25%,var(--panel
 })();
 </script>
 <style>#hero svg *{pointer-events:visiblePainted}#hero{cursor:pointer}</style>
+<style>
+/* added: night sky, delivery scene, leaning, crying and jumping */
+#sky,#sky *{pointer-events:none}#sky{position:fixed;inset:0;overflow:hidden}
+#sky i{position:absolute;font-style:normal}
+.star{width:3px;height:3px;border-radius:50%;background:#fff;animation:blink 2.4s ease-in-out infinite!important}
+@keyframes blink{50%{opacity:.15}}
+#moon{right:9%;top:6%;width:58px;height:58px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff,#d5dcea 60%,#9aa5ba);box-shadow:0 0 34px #cfd6e466}
+.cloud{left:-220px;width:160px;height:36px;border-radius:40px;background:#9fb3c8;opacity:.18;animation:float linear infinite!important}
+.cloud:before{content:"";position:absolute;left:34px;bottom:10px;width:74px;height:52px;border-radius:50%;background:inherit}
+@keyframes float{to{transform:translateX(calc(100vw + 440px))}}
+#plane{left:-60px;top:15%;font-size:28px;color:#dfe8f0;animation:fly 30s linear infinite!important}
+@keyframes fly{55%,100%{transform:translate(calc(100vw + 200px),-50px)}}
+#rain{position:fixed;inset:0;z-index:3;pointer-events:none;opacity:0;background-image:radial-gradient(1px 10px at 50% 50%,#cfe6ffcc 40%,transparent 60%);background-size:37px 59px;animation:pour .35s linear infinite!important,shower 60s linear infinite!important}
+@keyframes pour{to{background-position:-18px 118px}}
+@keyframes shower{0%,60%,85%,100%{opacity:0}65%,80%{opacity:.6}}
+#gate #bike{display:none}
+#act{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#hero[data-lean] svg:not(.side){transform:translateX(8px) rotate(11deg)}#hero.no path[d^="M43 57"]{d:path("M43 61q7 -7 14 0")}#hero[data-lean] svg:not(.side) .l1{transform:rotate(-16deg)}
+#hero #head{transform-box:fill-box;transform-origin:50% 90%}#hero.no #head{animation:no .35s ease-in-out 8!important}
+@keyframes no{25%{transform:translateX(-6px) rotate(-11deg)}75%{transform:translateX(6px) rotate(11deg)}}
+#tears{display:none}#hero.no #tears{display:block}#tears path{fill:#7dd3fc;animation:tear .7s ease-in infinite!important}
+@keyframes tear{from{transform:translateY(0);opacity:1}to{transform:translateY(26px);opacity:0}}
+</style>
+<script>
+(() => {
+  const gate = document.getElementById('gate'), scene = document.getElementById('scene'), hero = document.getElementById('hero'); if (!gate || !scene || !hero) return;
+  const card = gate.lastElementChild, $ = id => document.getElementById(id);
+
+  /* sky */
+  const sky = document.createElement('div'); sky.id = 'sky';
+  let h = '<i id="moon"></i><i id="plane">✈</i>';
+  for (let i = 0; i < 70; i++) h += '<i class="star" style="left:' + (i * 61 % 100) + '%;top:' + (i * 37 % 50) + '%;animation-delay:' + (i % 12) * .2 + 's!important"></i>';
+  for (let i = 0; i < 4; i++) h += '<i class="cloud" style="top:' + (7 + i * 10) + '%;animation-duration:' + (60 + i * 17) + 's!important;animation-delay:-' + i * 23 + 's!important"></i>';
+  sky.innerHTML = h; const rain = document.createElement('div'); rain.id = 'rain'; gate.prepend(rain, sky);
+
+  /* delivery: ride in, customer walks down, parcel, handshake, ride away */
+  const NS = 'http://www.w3.org/2000/svg', act = document.createElementNS(NS, 'svg'); act.id = 'act';
+  const C = (x, y, r, f) => '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="' + f + '"/>';
+  const R = (x, y, w, h, f) => '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="4" fill="' + f + '"/>';
+  const person = (id, shirt, cap, label) => '<g id="' + id + '"><g class="l1">' + R(-7, -42, 7, 42, '#26333f') + '</g><g class="l2">' + R(1, -42, 7, 42, '#3a4c5f') + '</g>' + R(-12, -78, 24, 40, shirt) + (label ? '<text y="-54" text-anchor="middle" font-family="Arial" font-size="5" font-weight="bold" fill="#fff">STEADFAST</text>' : '')
+    + C(0, -90, 12, '#e8ae84') + '<path d="M-12 -93a12 12 0 0 1 24 0z" fill="' + cap + '"/>' + C(-4, -88, 1.6, '#222') + C(4, -88, 1.6, '#222') + '<line class="arm" y1="-70" stroke="' + shirt + '" stroke-width="7" stroke-linecap="round"/><circle class="hand" r="4.5" fill="#e8ae84"/></g>';
+  const wheel = x => C(x, 70, 15, '#0a0a0a') + C(x, 70, 7, '#b8c0c7');
+  act.innerHTML = '<g id="mb">' + R(74, 18, 38, 34, '#12865a') + '<text x="93" y="38" text-anchor="middle" font-family="Arial" font-size="6.5" font-weight="bold" fill="#fff">STEADFAST</text><path d="M22 66l14-26 10 2 6 14h30l14 10z" fill="#c0392b"/><path d="M38 40l-10-6" stroke="#aaa" stroke-width="4"/>'
+    + '<g id="rider"><path d="M52 52l-6-16 14-18 12 4-6 18 10 14z" fill="#12865a"/>' + C(60, 12, 10, '#e8ae84') + '<path d="M49 11a11 11 0 0 1 22 0z" fill="#0b5c41"/></g>' + wheel(24) + wheel(94) + '</g>'
+    + person('cus', '#c0567a', '#2b1a12') + person('man', '#12865a', '#0b5c41', true) + '<g id="pk">' + R(-11, -9, 22, 18, '#c98f4e') + R(-2, -9, 4, 18, '#f3ddb5') + '</g>';
+  scene.after(act);
+  const q = s => act.querySelector(s), mix = (a, b, p) => a + (b - a) * p, seg = (t, a, b) => Math.max(0, Math.min(1, (t - a) / (b - a)));
+  const show = (id, on) => q(id).style.display = on ? '' : 'none';
+  const pose = (id, x, y, s, walking, hx, hy, t) => {
+    const g = q(id); g.setAttribute('transform', 'translate(' + x + ' ' + y + ') scale(' + s + ')');
+    const a = walking ? Math.sin(t * 9) * 24 : 0;
+    g.querySelector('.l1').setAttribute('transform', 'rotate(' + a + ' 0 -40)'); g.querySelector('.l2').setAttribute('transform', 'rotate(' + -a + ' 0 -40)');
+    for (const [el, xa, ya] of [['.arm', 'x2', 'y2'], ['.hand', 'cx', 'cy']]) { const n = g.querySelector(el); n.setAttribute(xa, hx); n.setAttribute(ya, hy); }
+  };
+  const t0 = performance.now();
+  const frame = now => {
+    requestAnimationFrame(frame);
+    const r = card.getBoundingClientRect(), t = (now - t0) / 1000 % 20, W = innerWidth;
+    act.style.display = r.left < 340 || gate.hidden ? 'none' : '';
+    const ground = r.bottom + 62, stop = r.left - 370;               /* the marked spot, left of the boy */
+    const come = 1 - Math.pow(1 - seg(t, 0, 4), 2), go = Math.pow(seg(t, 12, 16), 2);
+    const bx = mix(mix(W + 40, stop, come), -200, go);
+    q('#mb').setAttribute('transform', 'translate(' + bx + ' ' + (ground - 85) + ')');
+    const off = t > 4.4 && t < 11.4; show('#rider', !off);
+    const mx = mix(mix(stop + 60, stop + 150, seg(t, 4.4, 5.6)), stop + 60, seg(t, 10.4, 11.4));
+    const down = seg(t, 1.5, 4.5), back = seg(t, 11, 15), cy = mix(mix(ground - 75, ground, down), ground - 75, back), cx = mix(mix(stop + 270, stop + 215, down), stop + 270, back);
+    show('#man', off); show('#cus', t > 1.5 && t < 15);
+    const shake = t > 7.6 && t < 10.2, give = seg(t, 6, 7.2), bob = shake ? Math.sin(t * 14) * 4 : 0;
+    const manWalk = (t < 5.6) || t > 10.4;
+    pose('#man', mx, ground, 1, manWalk, shake ? 33 : off && t < 7.2 ? 22 : 10, shake ? -60 + bob : t > 5.4 && t < 7.2 ? -60 : -40, t);
+    pose('#cus', cx, cy, mix(.75, 1, Math.max(0, down - back)), (down > 0 && down < 1) || (back > 0 && back < 1), shake ? -32 : t > 5.8 && t < 11 ? -22 : -10, shake ? -60 + bob : t > 5.8 && t < 7.6 ? -60 : -40, t);
+    show('#pk', t > 5.4 && t < 15);
+    const held = t > 7.4, px = held ? cx + (t < 11 ? 16 : 0) : mix(mx + 26, cx - 26, give), py = held ? cy - (t < 11 ? 45 : 35) : ground - 60;
+    q('#pk').setAttribute('transform', 'translate(' + px + ' ' + py + ')');
+  };
+  requestAnimationFrame(frame);
+
+  /* lean on the box until someone starts to log in */
+  let using = false;
+  const lean = () => { const on = gate.classList.contains('done') && !using && hero.className === ''; on ? hero.dataset.lean = 1 : delete hero.dataset.lean; };
+  new MutationObserver(lean).observe(hero, { attributes: true, attributeFilter: ['class'] });
+  card.addEventListener('focusin', () => { using = true; lean(); }); card.addEventListener('focusout', () => { using = false; lean(); });
+
+  /* wrong password: head shake and tears; correct: happy jump, then the dashboard */
+  const front = hero.querySelector('svg:not(.side)'), head = document.createElementNS(NS, 'g'); head.id = 'head';
+  const a2 = front.querySelector('.a2'), name = front.querySelector('text');
+  while (name.nextSibling && name.nextSibling !== a2) head.append(name.nextSibling);
+  front.insertBefore(head, a2);
+  head.insertAdjacentHTML('beforeend', '<g id="tears"><path d="M42 53q5 8 0 10q-5-2 0-10"/><path d="M58 53q5 8 0 10q-5-2 0-10" style="animation-delay:.3s!important"/></g>');
+  const btn = $('login'), info = $('info'), say = hero.querySelector('#say');
+  let waiting = false, jumping = false, timer;
+  btn.addEventListener('click', () => { using = true; lean(); say.textContent = ''; waiting = true; clearTimeout(timer); timer = setTimeout(() => waiting = false, 12000); });
+  $('pw').addEventListener('keydown', e => { if (e.key === 'Enter') btn.click(); });
+  new MutationObserver(() => {
+    if (!waiting || !/Firebase|error|invalid|wrong|password/i.test(info.textContent)) return;
+    waiting = false; say.textContent = ''; hero.classList.add('no'); setTimeout(() => hero.classList.remove('no'), 3000);
+  }).observe(info, { childList: true, characterData: true, subtree: true });
+  new MutationObserver(() => {
+    if (!gate.hidden || !waiting || jumping) return;
+    waiting = false; jumping = true; gate.hidden = false; say.textContent = ''; hero.classList.add('wave');
+    hero.animate([{ translate: '0 0' }, { translate: '0 -75px' }, { translate: '0 0' }], { duration: 550, iterations: 3, easing: 'ease-in-out' });
+    setTimeout(() => { gate.hidden = true; jumping = false; }, 1700);
+  }).observe(gate, { attributes: true, attributeFilter: ['hidden'] });
+})();
+</script>
