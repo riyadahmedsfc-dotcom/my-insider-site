@@ -1298,14 +1298,19 @@ html #cards button.on{background:color-mix(in srgb,var(--accent) 25%,var(--panel
   const R = (x, y, w, h, f) => '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="3" fill="' + f + '"/>';
   const P = (pts, f) => '<polygon points="' + pts + '" fill="' + f + '"/>';
   const limb = (c, col, w) => '<polyline class="' + c + '" fill="none" stroke="' + col + '" stroke-width="' + w + '" stroke-linecap="round" stroke-linejoin="round"/>';
-  const person = (id, shirt, hair) => '<g id="' + id + '">' + limb('lb', '#26333f', 7) + limb('ab', shirt, 5.5) + '<g class="body">' + limb('lf', '#3a4c5f', 7) + R(-8, -82, 16, 38, shirt)
-    + C(1, -93, 10, '#e8ae84') + '<path d="M-9 -93a10 10 0 0 1 20 -3l-8 -1-6 9z" fill="' + hair + '"/>' + C(7, -93, 1.4, '#222') + '</g>' + limb('af', shirt, 6) + '<circle class="h" r="3.5" fill="#e8ae84"/></g>';
+  const person = (id, shirt, hair) => '<g id="' + id + '">' + limb('lb', '#26333f', 7) + limb('sb', '#b8bec4', 5) + limb('ab', shirt, 5.5) + '<g class="body">' + limb('lf', '#3a4c5f', 7) + limb('sf', '#eef1f4', 5) + R(-8, -82, 16, 38, shirt)
+    + C(1, -93, 10, '#e8ae84') + '<path d="M-9 -93a10 10 0 0 1 20 -3l-8 -1-6 9z" fill="' + hair + '"/>' + C(7, -93, 1.4, '#222') + '<path class="sm" d="M3 -88q4 4 7 0" fill="none" stroke="#5a2b1e" stroke-width="1.4"/></g>' + limb('af', shirt, 6) + '<circle class="h" r="3.5" fill="#e8ae84"/></g>';
   const wheel = x => C(x, 70, 15, '#0a0a0a') + C(x, 70, 7, '#b8c0c7');
   act.innerHTML = '<g id="all"><g id="lane">' + R(-48, -178, 96, 178, '#33414f') + R(-42, -172, 84, 172, '#070a10') + P('-42,-172 -18,-140 -18,-22 -42,0', '#18222d') + P('42,-172 18,-140 18,-22 42,0', '#121a23') + P('-42,0 -18,-22 18,-22 42,0', '#3b4148')
-    + R(-18, -140, 36, 118, '#1c2430') + C(0, -126, 16, '#ffd23f22') + C(0, -126, 4, '#ffd23f') + R(-20, -196, 40, 15, '#12865a') + '<text y="-185" text-anchor="middle" font-size="10" fill="#fff">গলি</text></g>'
+    + R(-18, -140, 36, 118, '#1c2430') + C(0, -158, 11, '#ffd23f22') + C(0, -158, 3.5, '#ffd23f') + R(-20, -196, 40, 15, '#12865a') + '<text y="-185" text-anchor="middle" font-size="10" fill="#fff">গলি</text></g>'
+    + '<ellipse id="shc" rx="17" ry="3.5" fill="#000" opacity=".4"/><ellipse id="shm" rx="17" ry="3.5" fill="#000" opacity=".4"/>'
+    + '<g id="tree">' + R(-4, -60, 8, 60, '#6b4226') + C(0, -78, 24, '#14643f') + C(-14, -66, 16, '#17784b') + C(14, -66, 16, '#11573a') + '</g>'
+    + '<g id="cat"><path id="tail" d="M7 -4q14 0 10 -15" fill="none" stroke="#d98b3a" stroke-width="3.5" stroke-linecap="round"/><ellipse cy="-8" rx="8" ry="9" fill="#d98b3a"/>' + C(-3, -20, 6, '#e59a48') + P('-9,-22 -8,-30 -3,-25', '#e59a48') + P('-2,-25 3,-30 3,-21', '#e59a48') + C(-5, -21, 1, '#222') + C(-1, -21, 1, '#222') + '</g>'
+    + '<g id="front"><line class="f1" stroke="#26333f" stroke-width="7" stroke-linecap="round"/><line class="f2" stroke="#26333f" stroke-width="7" stroke-linecap="round"/><g class="up">' + R(-11, -82, 22, 38, '#c0567a') + '<path d="M-13 -76l-3 28M13 -76l3 28" stroke="#c0567a" stroke-width="6" stroke-linecap="round"/>' + C(0, -93, 10, '#e8ae84') + '<path d="M-10 -94a10 10 0 0 1 20 0z" fill="#2b1a12"/>' + C(-3.5, -92, 1.4, '#222') + C(3.5, -92, 1.4, '#222') + '</g></g>'
     + person('cus', '#c0567a', '#2b1a12') + person('man', '#12865a', '#0b5c41')
     + '<g id="ph">' + R(-3, -6, 6, 12, '#7dd3fc') + '</g><g id="pk">' + R(-8, -7, 16, 14, '#c98f4e') + R(-1.5, -7, 3, 14, '#f3ddb5') + '</g>'
-    + '<g id="mb">' + R(74, 18, 38, 34, '#12865a') + '<text x="93" y="38" text-anchor="middle" font-family="Arial" font-size="6.5" font-weight="bold" fill="#fff">STEADFAST</text><path d="M22 66l14-26 10 2 6 14h30l14 10z" fill="#c0392b"/><path d="M38 40l-10-6" stroke="#aaa" stroke-width="4"/>'
+    + '<g id="say2">' + R(-34, -12, 68, 22, '#fff') + '<text y="3" text-anchor="middle" font-size="12" fill="#14211c">ধন্যবাদ!</text></g>'
+    + '<g id="mb"><polygon id="beam" points="20,40 -75,62 -75,84 20,48" fill="#ffe9a8" opacity=".3"/>' + R(74, 18, 38, 34, '#12865a') + '<text x="93" y="38" text-anchor="middle" font-family="Arial" font-size="6.5" font-weight="bold" fill="#fff">STEADFAST</text><path d="M22 66l14-26 10 2 6 14h30l14 10z" fill="#c0392b"/><path d="M38 40l-10-6" stroke="#aaa" stroke-width="4"/>'
     + '<g id="rider"><path d="M52 52l-6-16 14-18 12 4-6 18 10 14z" fill="#12865a"/>' + C(60, 12, 10, '#e8ae84') + '<path d="M49 11a11 11 0 0 1 22 0z" fill="#0b5c41"/></g>' + wheel(24) + wheel(94) + '</g></g>';
   scene.after(act);
   const truck = $('truck'); truck.style.position = 'fixed'; act.after(truck);
@@ -1315,58 +1320,92 @@ html #cards button.on{background:color-mix(in srgb,var(--accent) 25%,var(--panel
   const at = (id, x, y, s = 1) => q(id).setAttribute('transform', 'translate(' + x + ' ' + y + ') scale(' + s + ')');
   /* two-bone joint: where the knee or elbow goes */
   const joint = (ax, ay, bx, by, len, side) => { const dx = bx - ax, dy = by - ay, d = Math.hypot(dx, dy) || 1, h = Math.sqrt(Math.max(0, len * len - d * d / 4)); return [(ax + bx) / 2 - dy / d * h * side, (ay + by) / 2 + dx / d * h * side]; };
-  const pose = (id, x, y, s, dir, walk, front, back, t) => {
-    const g = q(id), ph = t * 7, bob = walk ? -Math.abs(Math.cos(ph)) * 2 : 0;
+  /* walking is driven by distance covered, so a planted foot does not slide */
+  const pose = (id, x, y, s, dir, walk, front, back) => {
+    const g = q(id), C4 = 44, HALF = 11;
+    let u = 0, amp = 0;
+    if (walk) { const d = walk[0] / s, len = walk[1] / s; u = (d / C4) % 1; amp = Math.max(0, Math.min(1, d / 12, (len - d) / 12)); }
+    const foot = p => p < .5 ? [HALF - p * 4 * HALF, 0, 0] : [-HALF + (p - .5) * 4 * HALF, Math.sin((p - .5) * 2 * Math.PI) * 7, (p - .75) * -1.6];
+    const bob = -Math.abs(Math.sin(u * 2 * Math.PI)) * 2 * amp;
     g.setAttribute('transform', 'translate(' + x + ' ' + y + ') scale(' + dir * s + ' ' + s + ')');
-    g.querySelector('.body').setAttribute('transform', 'translate(0 ' + bob + ')');
+    g.querySelector('.body').setAttribute('transform', 'translate(0 ' + bob + ') rotate(' + 4 * amp + ' 0 -45)');
     const draw = (c, a, b, len, side) => g.querySelector(c).setAttribute('points', [a, joint(a[0], a[1], b[0], b[1], len, side), b].join(' '));
-    [['.lf', 0], ['.lb', Math.PI]].forEach(([c, o]) => draw(c, [0, -46], walk ? [Math.sin(ph + o) * 14, -Math.max(0, Math.cos(ph + o)) * 8] : [c === '.lf' ? 3 : -3, 0], 23.2, -1));
-    const sw = walk ? Math.sin(ph) * 10 : 0, f = front || [2 - sw, -45], b = back || [sw - 2, -45];
+    let swing = 0;
+    [['f', 0, 3], ['b', .5, -3]].forEach(([n, o, rest]) => {
+      const [fx, lift, tilt] = foot((u + o) % 1), ax = mix(rest, fx, amp), ay = -3 - lift * amp;
+      if (n === 'f') swing = fx * amp;
+      draw('.l' + n, [0, -45 + bob], [ax, ay], 23, -1);
+      g.querySelector('.s' + n).setAttribute('points', ax + ',' + ay + ' ' + (ax + 7 * Math.cos(tilt * amp)) + ',' + (ay + 2 + 7 * Math.sin(tilt * amp)));
+    });
+    const f = front || [2 - swing * .9, -46], b = back || [swing * .9 - 2, -46];
     draw('.af', [0, -76 + bob], f, 17, 1); draw('.ab', [0, -76 + bob], b, 17, 1);
     const h = g.querySelector('.h'); h.setAttribute('cx', f[0]); h.setAttribute('cy', f[1]);
   };
   let trucking = false;
+  const line = (t, a, b) => Math.max(0, Math.min(1, (t - a) / (b - a)));
   const frame = now => {
     requestAnimationFrame(frame);
     const A = card.offsetLeft, F = card.offsetTop + card.offsetHeight, from = +gate.dataset.fetch;
-    const on = from && !gate.hidden && A >= 340;
+    const on = !gate.hidden && A >= 340;                    /* the lane is part of the street from the start */
     act.style.display = on ? '' : 'none';
-    if (!on) { if (trucking) { truck.style.removeProperty('animation'); truck.style.removeProperty('left'); trucking = false; } return; }
-    const t = Math.max(0, (now - from) / 1000) % 22, k = Math.min(1, A / 511), S = 1.15;
-    /* the truck only drives once the delivery is over */
-    trucking = true; truck.style.setProperty('animation', 'none', 'important'); truck.style.setProperty('left', (t > 17 ? mix(-380, innerWidth + 60, (t - 17) / 5) : -900) + 'px', 'important');
+    const t = from ? Math.max(0, (now - from) / 1000) % 25 : -1, k = Math.min(1, A / 511), S = 1.35;
+    if (on && from) {
+      trucking = true; truck.style.setProperty('animation', 'none', 'important');
+      truck.style.setProperty('left', (t > 19.8 ? mix(-380, innerWidth + 60, (t - 19.8) / 5.2) : -900) + 'px', 'important');
+    } else if (trucking) { truck.style.removeProperty('animation'); truck.style.removeProperty('left'); trucking = false; }
+    if (!on) return;
     q('#all').setAttribute('transform', 'translate(' + A * (1 - k) + ' ' + F * (1 - k) + ') scale(' + k + ')');
-    const L = A - 305, park = L - 45, road = F + 98, seatX = park + 62, seatY = road - 34;
-    at('#lane', L, F);
+    const L = A - 305, park = L + 55, road = F + 98, seatX = park + 62, seatY = road - 34;
+    at('#lane', L, F); at('#tree', L - 172, F); at('#cat', L - 82, F); show('#tree', L > 190 * 1);
+    q('#tail').setAttribute('transform', 'rotate(' + Math.sin(now / 450) * 16 + ' 7 -4)');
 
-    const come = seg(t, 0, 3.2), go = seg(t, 13.8, 17);
-    at('#mb', t > 13.4 ? mix(park, -260, go) : mix((innerWidth - A * (1 - k)) / k + 20, park, come), road - 85 * 1.1, 1.1);
-    const off = t > 3.8 && t < 13.4; show('#rider', !off); show('#man', off);
+    /* bike */
+    const come = seg(t, 0, 3.4), go = seg(t, 16.8, 19.6);
+    at('#mb', t > 16.6 ? mix(park, -260, go) : mix((innerWidth - A * (1 - k)) / k + 90, park, come), road - 85 * 1.1, 1.1);
+    show('#mb', t >= 0 && t < 19.6); show('#beam', t < 3.4 || t > 16.8);
+    const off = t > 3.8 && t < 16.4; show('#rider', !off); show('#man', off); show('#shm', off);
 
-    const down = seg(t, 3.8, 4.8), up = seg(t, 12.4, 13.4), step = seg(t, 9.6, 10.3) - seg(t, 11.6, 12.2);
-    const meetM = L + 30, meetC = L - 25, close = step * 16;
-    const onFoot = t < 11 ? down : 1 - up;
-    const mx = (t < 11 ? mix(seatX, meetM, seg(t, 4.8, 5.8)) : mix(meetM, seatX, seg(t, 12.2, 12.8))) - close;
+    const step = seg(t, 11.2, 11.8) - seg(t, 13, 13.6), close = step * 19;
+    const meetM = L + 30, meetC = L - 35;
+    const down = seg(t, 3.8, 4.8), up = seg(t, 15.4, 16.4), onFoot = t < 14 ? down : 1 - up;
+    const inW = line(t, 4.8, 6.4), outW = line(t, 13.8, 15.4), len = seatX - meetM;
+    const mx = (t < 14 ? mix(seatX, meetM, inW) : mix(meetM, seatX, outW)) - close;
     const my = mix(seatY, F, onFoot) - Math.sin(onFoot * Math.PI) * 14;
 
-    const out = seg(t, 1.8, 4.6), home = seg(t, 12.4, 15), inn = out - home;
-    const cx = mix(L, meetC, inn) + close, cy = F - (1 - inn) * 18, cs = S * mix(.7, 1, inn);
-    show('#cus', t > 1.8 && t < 15); q('#cus').style.opacity = Math.min(1, inn * 3);
+    /* customer: walks out facing us, turns at the footpath, walks sideways */
+    const depth = t < 10 ? line(t, 2, 3.9) : 1 - line(t, 15, 16.8);
+    const isFront = (t >= 2 && t < 3.9) || (t >= 15 && t < 16.8), isSide = t >= 3.9 && t < 15;
+    show('#front', isFront); show('#cus', isSide);
+    if (isFront) {
+      const fy = F - (1 - depth) * 20, ph = depth * Math.PI * 4;
+      at('#front', L, fy, S * mix(.72, 1, depth)); q('#front').style.opacity = Math.min(1, depth * 3);
+      [['.f1', -5, Math.max(0, Math.sin(ph))], ['.f2', 5, Math.max(0, -Math.sin(ph))]].forEach(([c, x, l]) => { const n = q('#front ' + c); n.setAttribute('x1', x); n.setAttribute('y1', -45); n.setAttribute('x2', x); n.setAttribute('y2', -3 - l * 7); });
+      q('#front .up').setAttribute('transform', 'translate(0 ' + -Math.abs(Math.sin(ph)) * 2 + ')');
+    }
+    const cOut = line(t, 3.9, 5.2), cBackW = line(t, 13.8, 15);
+    const cx = (t < 10 ? mix(L, meetC, cOut) : mix(meetC, L, cBackW)) + close, leaving = t > 13.8;
 
-    const shake = t > 7.6 && t < 9.4 ? [24, -60 + Math.sin(t * 13) * 4] : null;
-    const hug = step > .15, pat = t > 10.5 && t < 11.4 ? Math.sin(t * 18) * 3 : 0;
-    const give = t > 5.9 && t < 7.4, have = t >= 6.7;
-    const mFront = hug ? [25 * step, -72 + pat] : shake || (give ? [22, -58] : t > 4.8 && t < 5.9 ? [14, -56] : null);
+    const shake = t > 9.4 && t < 11 ? [24, -60 + Math.sin(t * 12) * 4] : null;
+    const hug = step > .15, pat = t > 12 && t < 12.8 ? Math.sin(t * 18) * 3 : 0;
+    const give = t > 6.5 && t < 7.8, have = t >= 7.2;
+    const mFront = hug ? [25 * step, -72 + pat] : shake || (give ? [22, -58] : t > 6.4 && t < 6.5 ? [14, -56] : null);
     const mBack = hug ? [23 * step, -60] : null;
-    const cFront = hug ? [25 * step, -68 - pat] : shake || (give ? [22, -58] : t < 5.9 && t > 1.8 ? [13, -68] : null);
+    const cFront = hug ? [25 * step, -68 - pat] : shake || (give ? [22, -58] : t > 5.2 && t < 6.5 ? [13, -68] : null);
     const cBack = hug ? [23 * step, -57] : have ? [-12, -52] : null;
-    const walkM = (t > 4.8 && t < 5.8) || (t > 12.2 && t < 12.8), walkC = (t > 1.8 && t < 4.6) || (t > 12.4 && t < 15);
-    pose('#man', mx, my, S, t > 12.2 && t < 12.8 ? 1 : -1, walkM, mFront, mBack, t);
-    pose('#cus', cx, cy, cs, t > 12.4 ? -1 : 1, walkC, cFront, t > 12.4 ? [12, -54] : cBack, t);
-    show('#ph', t > 1.8 && t < 5.9); q('#ph').style.opacity = Math.min(1, inn * 3); at('#ph', cx + 15 * cs, cy - 71 * cs);
-    show('#pk', t > 4.8 && t < 15); q('#pk').style.opacity = t > 12.4 ? Math.min(1, inn * 3) : 1;
-    const p = seg(t, 6.3, 7.1), dirC = t > 12.4 ? -1 : 1;
-    at('#pk', have && !give ? cx + (t > 12.4 ? 14 * dirC : -15) * cs : mix(mx - 20 * S, meetC + 20 * S, p), have && !give ? cy - 50 * cs : my - 58 * S, 1.1);
+    const wM = inW > 0 && inW < 1 ? [inW * len, len] : outW > 0 && outW < 1 ? [outW * len, len] : null;
+    const wC = cOut > 0 && cOut < 1 ? [cOut * 35, 35] : cBackW > 0 && cBackW < 1 ? [cBackW * 35, 35] : null;
+    pose('#man', mx, my, S, outW > 0 && t < 15.4 ? 1 : -1, wM, mFront, mBack);
+    pose('#cus', cx, F, S, leaving ? 1 : wC && t < 10 ? -1 : 1, wC, cFront, cBack);
+    q('#man .sm').style.display = t > 7.8 ? '' : 'none'; q('#cus .sm').style.display = have ? '' : 'none';
+    at('#shm', mx, F); q('#shm').style.opacity = onFoot * .4;
+    show('#shc', isFront || isSide); at('#shc', isSide ? cx : L, isSide ? F : F - (1 - depth) * 20);
+    show('#say2', t > 7.8 && t < 9.3); at('#say2', meetC - 12, F - 164);
+    show('#ph', t >= 3.9 && t < 6.5); at('#ph', cx + (t < 5.2 ? -14 : 15) * S, F - (t < 5.2 ? 50 : 71) * S);
+    show('#pk', t > 4.8 && t < 16.8);
+    const pass = seg(t, 6.8, 7.5);
+    if (isFront && have) at('#pk', L + 16, F - (1 - depth) * 20 - 52 * S, 1.2);
+    else if (have && !give) at('#pk', cx - 15 * S * (leaving ? 1 : 1), F - 50 * S, 1.2);
+    else at('#pk', mix(mx - 20 * S, meetC + 22 * S, pass), my - 58 * S, 1.2);
   };
   requestAnimationFrame(frame);
 
