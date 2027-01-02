@@ -444,7 +444,7 @@ function onMember(user, isAdmin) {
 #gate{display:flex;align-items:center;justify-content:center;gap:60px;flex-wrap:wrap;transition:background 1s}
 #gate[hidden]{display:none}#gate>div:last-child{margin:0!important;opacity:0;transform:translateY(20px);pointer-events:none;transition:.8s;padding:20px;border:1px solid #27443a;border-radius:16px;background:#07120f}
 #gate.on{background:radial-gradient(circle at 30% 35%,#0f4a32,#000 65%)!important}#gate.on>div:last-child{opacity:1;transform:none;pointer-events:auto}
-#gate.dim{filter:brightness(.75)}#gate.bad{background:radial-gradient(circle at 30% 35%,#5a1212,#000 65%)!important;animation:shake .4s}
+#gate.dim>#scene,#gate.dim>#sky,#gate.dim>#act{filter:brightness(.7)}#gate.bad{background:radial-gradient(circle at 30% 35%,#5a1212,#000 65%)!important;animation:shake .4s}
 @keyframes shake{25%{translate:-10px}75%{translate:10px}}
 #lamp{width:170px;display:flex;flex-direction:column;align-items:center}#shade{width:150px;height:90px;background:#17231f;clip-path:polygon(20% 0,80% 0,100% 100%,0 100%);transition:.6s}
 .on #shade{background:linear-gradient(#b7ffd9,#2fbf7f)}#pole{width:8px;height:190px;background:#33423c}#foot2{width:100px;height:12px;border-radius:50%;background:#33423c}
@@ -465,7 +465,9 @@ function onMember(user, isAdmin) {
   /* lamp login */
   const gate = $('gate'), lamp = el('div'); lamp.id = 'lamp'; const shade = el('div', null, lamp); shade.id = 'shade';
   const cord = btn(lamp, '', () => gate.classList.toggle('on')); cord.id = 'cord'; cord.title = 'Pull the cord'; el('div', null, lamp).id = 'pole'; el('div', null, lamp).id = 'foot2'; el('small', 'Pull the cord', lamp); gate.prepend(lamp);
-  const pw = $('pw'); pw.onfocus = () => gate.classList.add('dim'); pw.onblur = () => gate.classList.remove('dim');
+  const pw = $('pw'); pw.onfocus = () => gate.classList.add('dim');
+  $('em').addEventListener('keydown', e => { if (e.key === 'Enter') pw.value ? $('login').click() : pw.focus(); });
+  gate.addEventListener('click', e => { if (e.target.closest('#login,#signup,#forgot')) $('info').textContent = ''; }, true); pw.onblur = () => gate.classList.remove('dim');
   btn(pw.parentElement, '👁', () => pw.type = pw.type === 'password' ? 'text' : 'password'); pw.style.width = '80%';
   new MutationObserver(() => { if (/Firebase|error/i.test($('info').textContent)) { gate.classList.add('on', 'bad'); setTimeout(() => gate.classList.remove('bad'), 900); } }).observe($('info'), { childList: true });
   el('small', 'STEADFAST · Rangpur', gate.lastElementChild);
@@ -971,7 +973,7 @@ html #cards button.on{background:color-mix(in srgb,var(--accent) 25%,var(--panel
   badge(); setInterval(badge, 3000);
 
   /* 7 / 30 / 90 days in My Insights */
-  const ins = sec(/My Insights|আমার হিসাব/);
+  const ins = [...document.querySelectorAll('section')].find(x => x.navBtn && /My Insights|আমার হিসাব/.test(x.navBtn.textContent + x.navBtn.dataset.k));
   let days = 30;
   const filter = () => {
     const table = ins.querySelector('table'); if (!table) return;
@@ -1016,6 +1018,7 @@ html #cards button.on{background:color-mix(in srgb,var(--accent) 25%,var(--panel
 <style>
 /* login animation: a courier walks in, waves and drags the login box to the centre */
 #lamp{display:none!important}
+#gate:not(.done)::after{content:"ক্লিক করলে স্কিপ হবে";position:fixed;right:16px;top:16px;font-size:12px;opacity:.7;z-index:5}
 #gate{overflow-x:hidden!important}
 #gate>div:last-child{opacity:1!important;pointer-events:auto!important;transition:none!important}
 #hero{position:fixed;left:0;top:0;width:150px;height:300px;filter:drop-shadow(0 12px 14px #0008);pointer-events:none;z-index:2}
@@ -1071,12 +1074,12 @@ html #cards button.on{background:color-mix(in srgb,var(--accent) 25%,var(--panel
     drag(w); place(-170);
     const stand = Math.max(10, r.left - 170);
     await walk(stand, (stand + 170) / 150 * 1000);
-    hero.className = 'wave'; say("Hi, I'm a Customer Care Executive from Steadfast."); await run(3500, () => {});
-    say(''); await walk(w + 20, (w + 20 - stand) / 230 * 1000);
+    hero.className = 'wave'; say("Hi, I'm a Customer Care Executive from Steadfast."); await run(2000, () => {});
+    say(''); gate.dataset.fetch = performance.now(); await walk(w + 20, (w + 20 - stand) / 230 * 1000);
     /* pull: short heaves with a little slip back, so it looks heavy */
     const start = w - r.left, end = 0, heaves = 6;
     hero.className = 'pull'; say('উফফ! কী ভারী রে বাবা… 😓');
-    await run(6000, p => {
+    await run(4000, p => {
       const s = Math.min(heaves - 1, Math.floor(p * heaves)), f = p * heaves - s;
       const q = p >= 1 ? 1 : (s + (f < .6 ? Math.sin(f / .6 * Math.PI / 2) * 1.08 : 1.08 - (f - .6) / .4 * .08)) / heaves;
       const off = start + (end - start) * q, left = r.left + off - gap;
@@ -1087,6 +1090,10 @@ html #cards button.on{background:color-mix(in srgb,var(--accent) 25%,var(--panel
     else { await run(900, () => {}); say(''); await walk(-170, 900); hero.hidden = true; return; }
     hero.className = 'wave'; await run(1500, () => {}); hero.className = ''; say('');
   }
+  addEventListener('resize', () => {
+    if (!gate.classList.contains('done') || hero.hidden) return;
+    const r = card.getBoundingClientRect(); y = Math.max(80, r.bottom - 300); place(r.left - 165);
+  });
   let played = false;
   const begin = () => {
     if (played || form.hidden || gate.hidden) return; played = true;
@@ -1242,10 +1249,10 @@ html #cards button.on{background:color-mix(in srgb,var(--accent) 25%,var(--panel
     const t = e.target.closest('button,input,h2,small,#info,#gtitle b,#hero,.veh,#city .b'); if (!t || !gate.contains(t)) return;
     t.style.setProperty('--c', colours[turn % 6]); t.classList.add('tint');
     if (t.id === 'hero' || t.classList.contains('veh')) t.style.filter = 'hue-rotate(' + (60 + turn * 70) + 'deg)';
-    turn++; t.classList.remove('jig'); t.getBoundingClientRect(); t.classList.add('jig'); clearTimeout(t.jigTimer); t.jigTimer = setTimeout(() => t.classList.remove('jig'), 1300);
+    turn++; t.classList.remove('jig'); t.getBoundingClientRect(); t.classList.add('jig'); clearTimeout(t.jigTimer); t.jigTimer = setTimeout(() => { t.classList.remove('jig', 'tint'); t.style.filter = ''; }, 1300);
   });
   /* the road starts where the boy's shoes are, just above the bottom of the login box */
-  const fit = () => { const r = card.getBoundingClientRect(); if (!r.height) return; const h = Math.max(40, innerHeight - r.bottom + 12); scene.style.height = h + 'px'; scene.querySelector('#truck').style.width = Math.min(320, h * 1.7) + 'px'; };
+  const fit = () => { const r = card.getBoundingClientRect(); if (!r.height) return; const h = Math.max(40, innerHeight - r.bottom + 12); scene.style.height = h + 'px'; document.getElementById('truck').style.width = Math.min(320, h * 1.7) + 'px'; };
   new ResizeObserver(fit).observe(card); addEventListener('resize', fit); fit();
 })();
 </script>
@@ -1285,45 +1292,68 @@ html #cards button.on{background:color-mix(in srgb,var(--accent) 25%,var(--panel
   for (let i = 0; i < 4; i++) h += '<i class="cloud" style="top:' + (7 + i * 10) + '%;animation-duration:' + (60 + i * 17) + 's!important;animation-delay:-' + i * 23 + 's!important"></i>';
   sky.innerHTML = h; const rain = document.createElement('div'); rain.id = 'rain'; gate.prepend(rain, sky);
 
-  /* delivery: ride in, customer walks down, parcel, handshake, ride away */
+  /* delivery: starts when the boy leaves to fetch the panel */
   const NS = 'http://www.w3.org/2000/svg', act = document.createElementNS(NS, 'svg'); act.id = 'act';
   const C = (x, y, r, f) => '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="' + f + '"/>';
   const R = (x, y, w, h, f) => '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="4" fill="' + f + '"/>';
   const person = (id, shirt, cap, label) => '<g id="' + id + '"><g class="l1">' + R(-7, -42, 7, 42, '#26333f') + '</g><g class="l2">' + R(1, -42, 7, 42, '#3a4c5f') + '</g>' + R(-12, -78, 24, 40, shirt) + (label ? '<text y="-54" text-anchor="middle" font-family="Arial" font-size="5" font-weight="bold" fill="#fff">STEADFAST</text>' : '')
     + C(0, -90, 12, '#e8ae84') + '<path d="M-12 -93a12 12 0 0 1 24 0z" fill="' + cap + '"/>' + C(-4, -88, 1.6, '#222') + C(4, -88, 1.6, '#222') + '<line class="arm" y1="-70" stroke="' + shirt + '" stroke-width="7" stroke-linecap="round"/><circle class="hand" r="4.5" fill="#e8ae84"/></g>';
   const wheel = x => C(x, 70, 15, '#0a0a0a') + C(x, 70, 7, '#b8c0c7');
-  act.innerHTML = '<g id="mb">' + R(74, 18, 38, 34, '#12865a') + '<text x="93" y="38" text-anchor="middle" font-family="Arial" font-size="6.5" font-weight="bold" fill="#fff">STEADFAST</text><path d="M22 66l14-26 10 2 6 14h30l14 10z" fill="#c0392b"/><path d="M38 40l-10-6" stroke="#aaa" stroke-width="4"/>'
+  act.innerHTML = '<g id="all"><g id="lane">' + R(-36, -190, 72, 190, '#05080c') + R(-44, -198, 8, 198, '#33414f') + R(36, -198, 8, 198, '#33414f') + R(-44, -204, 88, 14, '#33414f') + '<text y="-193" text-anchor="middle" font-size="10" fill="#ffd23f">গলি</text></g>'
+    + '<g id="mb">' + R(74, 18, 38, 34, '#12865a') + '<text id="bl" x="93" y="38" text-anchor="middle" font-family="Arial" font-size="6.5" font-weight="bold" fill="#fff">STEADFAST</text><path d="M22 66l14-26 10 2 6 14h30l14 10z" fill="#c0392b"/><path d="M38 40l-10-6" stroke="#aaa" stroke-width="4"/>'
     + '<g id="rider"><path d="M52 52l-6-16 14-18 12 4-6 18 10 14z" fill="#12865a"/>' + C(60, 12, 10, '#e8ae84') + '<path d="M49 11a11 11 0 0 1 22 0z" fill="#0b5c41"/></g>' + wheel(24) + wheel(94) + '</g>'
-    + person('cus', '#c0567a', '#2b1a12') + person('man', '#12865a', '#0b5c41', true) + '<g id="pk">' + R(-11, -9, 22, 18, '#c98f4e') + R(-2, -9, 4, 18, '#f3ddb5') + '</g>';
+    + person('cus', '#c0567a', '#2b1a12') + person('man', '#12865a', '#0b5c41', true) + '<g id="ph">' + R(-5, -9, 10, 18, '#111') + R(-3, -7, 6, 13, '#7dd3fc') + '</g><g id="pk">' + R(-11, -9, 22, 18, '#c98f4e') + R(-2, -9, 4, 18, '#f3ddb5') + '</g></g>';
   scene.after(act);
+  const truck = $('truck'); truck.style.position = 'fixed'; act.after(truck);   /* truck drives in front */
   const q = s => act.querySelector(s), mix = (a, b, p) => a + (b - a) * p, seg = (t, a, b) => Math.max(0, Math.min(1, (t - a) / (b - a)));
   const show = (id, on) => q(id).style.display = on ? '' : 'none';
+  const at = (id, x, y, s = 1, sx = s) => q(id).setAttribute('transform', 'translate(' + x + ' ' + y + ') scale(' + sx + ' ' + s + ')');
   const pose = (id, x, y, s, walking, hx, hy, t) => {
-    const g = q(id); g.setAttribute('transform', 'translate(' + x + ' ' + y + ') scale(' + s + ')');
+    const g = q(id); at(id, x, y, s);
     const a = walking ? Math.sin(t * 9) * 24 : 0;
     g.querySelector('.l1').setAttribute('transform', 'rotate(' + a + ' 0 -40)'); g.querySelector('.l2').setAttribute('transform', 'rotate(' + -a + ' 0 -40)');
     for (const [el, xa, ya] of [['.arm', 'x2', 'y2'], ['.hand', 'cx', 'cy']]) { const n = g.querySelector(el); n.setAttribute(xa, hx); n.setAttribute(ya, hy); }
   };
-  const t0 = performance.now();
   const frame = now => {
     requestAnimationFrame(frame);
-    const r = card.getBoundingClientRect(), t = (now - t0) / 1000 % 20, W = innerWidth;
-    act.style.display = r.left < 340 || gate.hidden ? 'none' : '';
-    const ground = r.bottom + 62, stop = r.left - 370;               /* the marked spot, left of the boy */
-    const come = 1 - Math.pow(1 - seg(t, 0, 4), 2), go = Math.pow(seg(t, 12, 16), 2);
-    const bx = mix(mix(W + 40, stop, come), -200, go);
-    q('#mb').setAttribute('transform', 'translate(' + bx + ' ' + (ground - 85) + ')');
-    const off = t > 4.4 && t < 11.4; show('#rider', !off);
-    const mx = mix(mix(stop + 60, stop + 150, seg(t, 4.4, 5.6)), stop + 60, seg(t, 10.4, 11.4));
-    const down = seg(t, 1.5, 4.5), back = seg(t, 11, 15), cy = mix(mix(ground - 75, ground, down), ground - 75, back), cx = mix(mix(stop + 270, stop + 215, down), stop + 270, back);
-    show('#man', off); show('#cus', t > 1.5 && t < 15);
-    const shake = t > 7.6 && t < 10.2, give = seg(t, 6, 7.2), bob = shake ? Math.sin(t * 14) * 4 : 0;
-    const manWalk = (t < 5.6) || t > 10.4;
-    pose('#man', mx, ground, 1, manWalk, shake ? 33 : off && t < 7.2 ? 22 : 10, shake ? -60 + bob : t > 5.4 && t < 7.2 ? -60 : -40, t);
-    pose('#cus', cx, cy, mix(.75, 1, Math.max(0, down - back)), (down > 0 && down < 1) || (back > 0 && back < 1), shake ? -32 : t > 5.8 && t < 11 ? -22 : -10, shake ? -60 + bob : t > 5.8 && t < 7.6 ? -60 : -40, t);
-    show('#pk', t > 5.4 && t < 15);
-    const held = t > 7.4, px = held ? cx + (t < 11 ? 16 : 0) : mix(mx + 26, cx - 26, give), py = held ? cy - (t < 11 ? 45 : 35) : ground - 60;
-    q('#pk').setAttribute('transform', 'translate(' + px + ' ' + py + ')');
+    const r = { left: card.offsetLeft, bottom: card.offsetTop + card.offsetHeight }, from = +gate.dataset.fetch;   /* resting place, not the box while it is being dragged */
+    act.style.display = !from || gate.hidden || r.left < 340 ? 'none' : '';
+    if (!from) return;
+    const t = Math.max(0, (now - from) / 1000) % 20, ground = r.bottom + 62;
+    const room = r.left - 175, k = Math.min(1, room / 336), b = Math.max(0, room - 336), S = 1.6;
+    q('#all').setAttribute('transform', 'translate(0 ' + ground * (1 - k) + ') scale(' + k + ')');
+    const park = b + 1, seat = park + 92, beside = b + 166, meetM = b + 196, meetC = b + 238, door = b + 301;
+    at('#lane', door, ground);
+
+    /* bike: in from the left, waits, leaves to the left */
+    const come = 1 - Math.pow(1 - seg(t, 0, 2.5), 2), go = Math.pow(seg(t, 13.6, 16), 2), leaving = t > 13.4;
+    const bx = leaving ? mix(park, -300, go) : mix(-300, park, come);
+    at('#mb', leaving ? bx : bx + 121 * 1.4, ground - 85 * 1.4, 1.4, leaving ? 1.4 : -1.4);
+    q('#bl').setAttribute('transform', leaving ? '' : 'translate(186 0) scale(-1 1)');
+    const off = t > 4.2 && t < 13.2; show('#rider', !off);
+
+    /* rider: get down, walk, handshake, hug, walk back, get on */
+    const down = seg(t, 4.2, 5), walkIn = seg(t, 5, 5.8), walkBack = seg(t, 11.6, 12.4), up = seg(t, 12.4, 13.2);
+    const hug = seg(t, 9.2, 9.8) - seg(t, 11, 11.6), shake = t > 7.4 && t < 9.2, bob = shake ? Math.sin(t * 14) * 4 : 0;
+    const mx = (t < 11.6 ? mix(mix(seat, beside, down), meetM, walkIn) : mix(mix(meetM, beside, walkBack), seat, up)) + hug * 11;
+    const my = ground - 30 * (t < 11.6 ? 1 - down : up) - Math.sin((t < 11.6 ? down : up) * Math.PI) * 18;
+
+    /* customer: out of the lane with a phone, back with the parcel */
+    const out = seg(t, 2.5, 4.5), home = seg(t, 11.6, 13.8), inn = out - home;
+    const cx = mix(door, meetC, inn) - hug * 11, cs = S * mix(.8, 1, inn), cy = ground - (1 - inn) * 22;
+    show('#man', off); show('#cus', t > 2.5 && t < 13.8);
+    q('#cus').style.opacity = Math.min(1, inn * 4);
+
+    const give = seg(t, 6, 7.2);
+    const mHand = hug > 0 ? [mix(13, 24, hug), -62] : shake ? [13, -55 + bob] : t > 5.8 && t < 7.4 ? [14, -58] : [10, -42];
+    const cHand = hug > 0 ? [-mix(13, 24, hug), -66] : shake ? [-13, -55 + bob] : t > 6 && t < 7.4 ? [-14, -58] : t < 6 ? [-12, -62] : [-10, -42];
+    pose('#man', mx, my, S, (walkIn > 0 && walkIn < 1) || (walkBack > 0 && walkBack < 1), mHand[0], mHand[1], t);
+    pose('#cus', cx, cy, cs, (out > 0 && out < 1) || (home > 0 && home < 1), cHand[0], cHand[1], t);
+    show('#ph', t > 2.5 && t < 6); q('#ph').style.opacity = Math.min(1, inn * 4);
+    at('#ph', cx - 12 * cs, cy - 66 * cs, 1.2);
+    show('#pk', t > 5 && t < 13.8); q('#pk').style.opacity = t > 11.6 ? Math.min(1, inn * 4) : 1;
+    const held = t > 7.2;
+    at('#pk', held ? cx + 13 * cs : mix(mx + 24, cx - 22, give), held ? cy - 55 * cs : ground - 92, 1.4);
   };
   requestAnimationFrame(frame);
 
